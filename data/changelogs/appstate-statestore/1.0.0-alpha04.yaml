@@ -1,0 +1,34 @@
+libraryId: appstate-statestore
+groupId: androidx.appstate
+version: 1.0.0-alpha04
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha04" data-text="Version 1.0.0-alpha04" tabindex="-1">Version 1.0.0-alpha04</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.appstate.statestore:statestore-*:1.0.0-alpha04</code>
+    is released. Version 1.0.0-alpha04 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/6dce8f813f5a350c8a2bfe33665c2e1ff5eb55cb..5086ec67fb0ed9263046241f1efff502af9cf5ba/appstate/statestore">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Removed built-in auto-clear behavior from
+      <code translate="no" dir="ltr">StateStore.setState</code>
+      and removed
+      <code translate="no" dir="ltr">autoClearKey</code>
+      and
+      <code translate="no" dir="ltr">shouldClearState</code>
+      from
+      <code translate="no" dir="ltr">StateStoreKey</code>
+      . To clear dependent keys reactively, observe trigger keys with
+      <code translate="no" dir="ltr">listener</code>
+      and reset state via
+      <code translate="no" dir="ltr">StateStore.setState(key, key.defaultValue)</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Idf57e53e8f990b2b84f191b898c1411b652d5d64">Idf57e</a>
+      )
+    </li>
+  </ul>

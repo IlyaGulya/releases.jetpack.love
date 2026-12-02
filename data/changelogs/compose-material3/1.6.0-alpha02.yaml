@@ -1,0 +1,235 @@
+libraryId: compose-material3
+groupId: androidx.compose
+version: 1.6.0-alpha02
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.6.0-alpha02" data-text="Version 1.6.0-alpha02" tabindex="-1">Version 1.6.0-alpha02</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.material3:material3-*:1.6.0-alpha02</code>
+    is released. Version 1.6.0-alpha02 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/7d68a49549322900fdd694b32f5eed2c74fc17fe..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/material3">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">Shapes.full</code>
+      ,
+      <code translate="no" dir="ltr">Shapes.none</code>
+      ,
+      <code translate="no" dir="ltr">ShapeDefaults.Full</code>
+      , and
+      <code translate="no" dir="ltr">ShapeDefaults.None</code>
+      so
+      <code translate="no" dir="ltr">CornerFull</code>
+      and
+      <code translate="no" dir="ltr">CornerNone</code>
+      tokens can be overridden via
+      <code translate="no" dir="ltr">MaterialTheme.shapes</code>
+      . Fixed
+      <code translate="no" dir="ltr">Shapes.copy()</code>
+      resetting
+      <code translate="no" dir="ltr">largeIncreased</code>
+      ,
+      <code translate="no" dir="ltr">extraLargeIncreased</code>
+      , and
+      <code translate="no" dir="ltr">extraExtraLarge</code>
+      to their default values. (
+      <a href="https://android-review.googlesource.com/#/q/I2c390818c5c237dad7cf398f246605c22c42d55f">I2c390</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/243851370">b/243851370</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ComposeMaterial3RippleFlags.isBorderRendererFocusRingEnabled</code>
+      (disabled by default) to guard migrating inset focus rings in
+      <code translate="no" dir="ltr">material3-ripple</code>
+      to
+      <code translate="no" dir="ltr">BorderRenderer</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ia4ed84f5b6e3925c7bb5cf0afb14ef0df893293e">Ia4ed8</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ButtonGroupMenuState.Saver</code>
+      and fixed
+      <code translate="no" dir="ltr">ButtonGroup</code>
+      overflow menu state not being saved across configuration changes. (
+      <a href="https://android-review.googlesource.com/#/q/I2a6248ee01b50abac0e11a1b0f9ea2ff95ce1d71">I2a624</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed text field
+      <code translate="no" dir="ltr">prefix</code>
+      ,
+      <code translate="no" dir="ltr">suffix</code>
+      , and
+      <code translate="no" dir="ltr">placeholder</code>
+      not appearing when initially null or toggled. (
+      <a href="https://android-review.googlesource.com/#/q/I0967aef63d2ea4c088d8aaf45f273e5920c78733">I0967a</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/580289631">b/580289631</a>
+      )
+    </li>
+    <li>
+      Added documentation to
+      <code translate="no" dir="ltr">RippleNodeConfiguration.FocusConfiguration.InsetRing</code>
+      and
+      <code translate="no" dir="ltr">RippleThemeConfiguration.Focus.InsetRing</code>
+      noting that negative inset values are not supported and are treated as
+      <code translate="no" dir="ltr">0.dp</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I0ff2734216ccb7d059436882ddca46ad1b4c6e03">I0ff27</a>
+      )
+    </li>
+    <li>
+      Fixed a bug in
+      <code translate="no" dir="ltr">createRippleModifierNode</code>
+      where inset focus rings stayed visible after unfocusing a hovered item, and where
+      <code translate="no" dir="ltr">InsetRing</code>
+      or
+      <code translate="no" dir="ltr">None</code>
+      configurations cleared active state layers. (
+      <a href="https://android-review.googlesource.com/#/q/I92460ee375aa9da1211527977aee80fd6a8f2714">I92460</a>
+      )
+    </li>
+    <li>
+      Improved performance of expressive
+      <code translate="no" dir="ltr">ListItem</code>
+      and
+      <code translate="no" dir="ltr">SegmentedListItem</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I9012c2be901b92522145468d0f5400c9577e9018">I9012c</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/574351719">b/574351719</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">TimePicker</code>
+      hour and minute selectors missing
+      <code translate="no" dir="ltr">selectableGroup</code>
+      and traversal group semantics for accessibility. (
+      <a href="https://android-review.googlesource.com/#/q/Iff4941a4ccd069d900b6cf13c5346f1b65912932">Iff494</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/575912010">b/575912010</a>
+      )
+    </li>
+    <li>
+      <p>
+        Fixed the
+        <code translate="no" dir="ltr">letterSpacing</code>
+        of
+        <code translate="no" dir="ltr">displayLarge</code>
+        (
+        <code translate="no" dir="ltr">-0.25.sp</code>
+        ),
+        <code translate="no" dir="ltr">titleMedium</code>
+        (
+        <code translate="no" dir="ltr">0.15.sp</code>
+        ),
+        <code translate="no" dir="ltr">bodyMedium</code>
+        (
+        <code translate="no" dir="ltr">0.25.sp</code>
+        ),
+        <code translate="no" dir="ltr">displayLargeEmphasized</code>
+        (
+        <code translate="no" dir="ltr">-0.25.sp</code>
+        ) and
+        <code translate="no" dir="ltr">bodyLargeEmphasized</code>
+        (
+        <code translate="no" dir="ltr">0.5.sp</code>
+        ) in
+        <code translate="no" dir="ltr">Typography</code>
+        to match the M3 type scale spec. To keep the previous values, override these styles with
+        <code translate="no" dir="ltr">.copy(letterSpacing = ...)</code>
+        . (
+        <a href="https://android-review.googlesource.com/#/q/I7736f922e34f1aca01c1b6dd43770e31030cc77a">I7736f</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/579968328">b/579968328</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixed Switch click handling and mid-animation reversal. (
+        <a href="https://android-review.googlesource.com/#/q/I9354540ac05072024ead05475f26b1d3b1238167">I93545</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixed
+        <code translate="no" dir="ltr">rememberTooltipState</code>
+        losing tooltip visibility across configuration changes. (
+        <a href="https://android-review.googlesource.com/#/q/I5f1014436b4e2e46f273a6ff89ef03d16870d4cb">I5f101</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Material 3 Switch now supports dragging the thumb between checked and unchecked states and animates thumb press transitions instead of snapping. (
+        <a href="https://android-review.googlesource.com/#/q/I9a674d4d8f017052bc012625e57f43bc70addd15">I9a674</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/280046577">b/280046577</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/426929719">b/426929719</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Inset focus rings in
+        <code translate="no" dir="ltr">material3-ripple</code>
+        now use
+        <code translate="no" dir="ltr">BorderRenderer</code>
+        by default. If needed, this behavior can be temporarily disabled by setting
+        <code translate="no" dir="ltr">ComposeMaterial3RippleFlags.isBorderRendererFocusRingEnabled = false</code>
+        before Compose is initialized. (
+        <a href="https://android-review.googlesource.com/#/q/Iadeb079738538af73f7bc6ae01844cf7718c20ea">Iadeb0</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixed an
+        <code translate="no" dir="ltr">IllegalStateException</code>
+        ("Required property 'key' is missing.") thrown by
+        <code translate="no" dir="ltr">A2uiBasicCatalogV1</code>
+        components when the data behind a required dynamic binding is removed or becomes invalid while the component is still composed, for example while it animates out of a Material 3 container. (
+        <a href="https://android-review.googlesource.com/#/q/I4a5990594a12d91cd8a9b0d0c9692107e4cd4cf4">I4a599</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/582263795">b/582263795</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixed an issue where a Tooltip's caret was misaligned or detached under rounded corners when anchored near screen edges. (
+        <a href="https://android-review.googlesource.com/#/q/I64b5439a0e831a1142fef6439b72924ec375e847">I64b54</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/533476458">b/533476458</a>
+        )
+      </p>
+    </li>
+  </ul>
+  <p><strong>External Contribution</strong></p>
+  <ul>
+    <li>
+      Fixed the stretch overscroll of a horizontal scrollable inside a
+      <code translate="no" dir="ltr">ModalBottomSheet</code>
+      playing against the fling direction after it settles. (
+      <a href="https://android-review.googlesource.com/#/q/I8a77c7072e835a04a05f67172939c219b7d4439f">I8a77c</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/577461569">b/577461569</a>
+      )
+    </li>
+  </ul>

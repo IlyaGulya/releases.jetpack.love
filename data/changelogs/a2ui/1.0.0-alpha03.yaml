@@ -1,0 +1,63 @@
+libraryId: a2ui
+groupId: androidx.a2ui
+version: 1.0.0-alpha03
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha03" data-text="Version 1.0.0-alpha03" tabindex="-1">Version 1.0.0-alpha03</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.a2ui:a2ui-engine:1.0.0-alpha03</code>
+    and
+    <code translate="no" dir="ltr">androidx.a2ui:a2ui-model:1.0.0-alpha03</code>
+    are released. Version 1.0.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..5086ec67fb0ed9263046241f1efff502af9cf5ba/a2ui">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Moved
+      <code translate="no" dir="ltr">A2uiCoreCatalog</code>
+      ,
+      <code translate="no" dir="ltr">A2uiCoreComponentDefinition</code>
+      , and
+      <code translate="no" dir="ltr">A2uiCoreComponentDefinitionCollection</code>
+      from
+      <code translate="no" dir="ltr">a2ui-engine</code>
+      to
+      <code translate="no" dir="ltr">a2ui-model</code>
+      as
+      <code translate="no" dir="ltr">A2uiCatalogDefinition</code>
+      ,
+      <code translate="no" dir="ltr">A2uiComponentDefinition</code>
+      , and
+      <code translate="no" dir="ltr">A2uiComponentDefinitionCollection</code>
+      , together with
+      <code translate="no" dir="ltr">A2uiComponentDefinition.toSchema()</code>
+      . Renamed
+      <code translate="no" dir="ltr">A2uiCoreCatalogSerializer</code>
+      to
+      <code translate="no" dir="ltr">A2uiCoreCatalogDefinitionSerializer</code>
+      and removed
+      <code translate="no" dir="ltr">obtainSerializer()</code>
+      ; use the constructor of the serializer instead. (
+      <a href="https://android-review.googlesource.com/#/q/Ifd5b76ef73fbeccd3e4907bf2923fec61df221c3">Ifd5b7</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/564575022">b/564575022</a>
+      )
+    </li>
+  </ul>
+  <p><strong>External Contribution</strong></p>
+  <ul>
+    <li>
+      <code translate="no" dir="ltr">A2uiOpenUrlFunction</code>
+      now only opens http, https, mailto and tel URLs. It throws
+      <code translate="no" dir="ltr">A2uiRuntimeException</code>
+      for any other scheme, for a URL without a scheme, and for a URL that contains control characters. (
+      <a href="https://android-review.googlesource.com/#/q/I1ce4665594284fe147b04352bf62575f4528ed4a">I1ce46</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/570039622">b/570039622</a>
+      )
+    </li>
+  </ul>

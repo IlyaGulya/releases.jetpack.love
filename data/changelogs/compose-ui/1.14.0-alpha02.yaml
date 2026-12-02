@@ -1,0 +1,212 @@
+libraryId: compose-ui
+groupId: androidx.compose
+version: 1.14.0-alpha02
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.14.0-alpha02" data-text="Version 1.14.0-alpha02" tabindex="-1">Version 1.14.0-alpha02</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.ui:ui-*:1.14.0-alpha02</code>
+    is released. Version 1.14.0-alpha02 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/ui">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">runOnEachSnapshotApply</code>
+      to
+      <code translate="no" dir="ltr">ComposeUiTest</code>
+      and
+      <code translate="no" dir="ltr">ComposeTestRule</code>
+      . It runs a block every time a snapshot is applied to global state, so tests can check that state stays valid after every change, not only where they assert. (
+      <a href="https://android-review.googlesource.com/#/q/Id355f9ea7a7ecb1d53b1cd7dac3433004c4e561c">Id355f</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/218684312">b/218684312</a>
+      )
+    </li>
+    <li>
+      <p>
+        Renamed
+        <code translate="no" dir="ltr">SavedStateContainer</code>
+        accessors to
+        <code translate="no" dir="ltr">operator get</code>
+        ,
+        <code translate="no" dir="ltr">operator set</code>
+        ,
+        <code translate="no" dir="ltr">getOrPut</code>
+        , and
+        <code translate="no" dir="ltr">remove</code>
+        , and removed the R type parameter. (
+        <a href="https://android-review.googlesource.com/#/q/Iaead4cb6201cd2f49bb734662063ec7516f5fc5d">Iaead4</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Updated
+        <code translate="no" dir="ltr">Devices.TV_720p</code>
+        and
+        <code translate="no" dir="ltr">Devices.TV_1080p</code>
+        to include TV media query parameters for posture, pointer precision, keyboard kind, camera, microphone, and viewing distance. (
+        <a href="https://android-review.googlesource.com/#/q/I1b8b7710155fff24d35f037ea58505021dade07f">I1b8b7</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Updated reference device specifications in Devices (PHONE, FOLDABLE, TABLET, and DESKTOP) and
+        <code translate="no" dir="ltr">PreviewScreenSizes</code>
+        to include media query parameters for posture, pointer precision, keyboard kind, camera, microphone, and viewing distance. (
+        <a href="https://android-review.googlesource.com/#/q/Ib6f1995f327a7997685a3983fcf01ede8403dbbf">Ib6f19</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Deprecated
+        <code translate="no" dir="ltr">FontStyle(value: Int)</code>
+        constructor now validates that
+        <code translate="no" dir="ltr">value</code>
+        is in
+        <code translate="no" dir="ltr">0..1</code>
+        and throws
+        <code translate="no" dir="ltr">IllegalArgumentException</code>
+        for invalid values. (
+        <a href="https://android-review.googlesource.com/#/q/I917ff4986a2ca1452e7b7c6aaa50e20714fbcd20">I917ff</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Added
+        <code translate="no" dir="ltr">ComposeUiTextFlags.isPackedTextStylesEnabled</code>
+        . (
+        <a href="https://android-review.googlesource.com/#/q/Ia911e25f6306a466ff6f4c17ff1c560fc4210e24">Ia911e</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Removed the feature flag
+        <code translate="no" dir="ltr">AndroidComposeUiFlags.isShowOnScreenContentPaddingEnabled</code>
+        (
+        <a href="https://android-review.googlesource.com/#/q/Iefc042902920795d5afda84a84cb7cc16689058c">Iefc04</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Added experimental
+        <code translate="no" dir="ltr">View.isComposeScrollCaptureInProgress</code>
+        so a host that runs its own scroll capture can make
+        <code translate="no" dir="ltr">LocalScrollCaptureInProgress</code>
+        true in Compose views nested below it. (
+        <a href="https://android-review.googlesource.com/#/q/I2993a49a3f118697c64d9821ecf08d34351b7bfb">I2993a</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/562897665">b/562897665</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Clipped focusable merging containers now act as accessibility traversal groups by default so clipped child controls keep their expected reading order (guarded by
+        <code translate="no" dir="ltr">ComposeUiFlags.isSemanticsSortUnclippedFallbackEnabled</code>
+        ). Set
+        <code translate="no" dir="ltr">isTraversalGroup = false</code>
+        to opt out. (
+        <a href="https://android-review.googlesource.com/#/q/Idf3f0ef08d5e1b34475191daa442a91855093d97">Idf3f0</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/330744631">b/330744631</a>
+        )
+      </p>
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      <p>
+        <code translate="no" dir="ltr">FontVariation.Settings</code>
+        with the same settings in a different order are now equal, and
+        <code translate="no" dir="ltr">settings</code>
+        and
+        <code translate="no" dir="ltr">toString()</code>
+        may no longer follow the order the settings were passed in. (
+        <a href="https://android-review.googlesource.com/#/q/Idf8ca0dac2247ea5840ee4eb2f3e3f1f9ec426ce">Idf8ca</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixes a bug where
+        <code translate="no" dir="ltr">GraphicsLayer.toImageBitmap()</code>
+        , on API 27 and below, would render the content darker because of applying the alpha twice. (
+        <a href="https://android-review.googlesource.com/#/q/I76d069a4dbe2d0a49eb18fde9093557e217b1e9b">I76d06</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/562108906">b/562108906</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixed
+        <code translate="no" dir="ltr">captureToImage()</code>
+        capturing
+        <code translate="no" dir="ltr">SurfaceView</code>
+        content as black when the
+        <code translate="no" dir="ltr">SurfaceView</code>
+        is transformed by a graphics layer or the captured node is offset from the root. (
+        <a href="https://android-review.googlesource.com/#/q/I8b06259fe5a501f49b9984afae96808918f50537">I8b062</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Cleared stale screen reader focus and sent
+        <code translate="no" dir="ltr">TYPE_VIEW_ACCESSIBILITY_FOCUS_CLEARED</code>
+        when a focused node leaves the tree or hides from screen readers. (
+        <a href="https://android-review.googlesource.com/#/q/I907a567bcd210b74f61871e101916c99c331e554">I907a5</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/330744631">b/330744631</a>
+        )
+      </p>
+    </li>
+  </ul>
+  <p><strong>External Contribution</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">DrawScope.drawText(TextMeasurer, ...)</code>
+      overloads using the brush/color, alpha, shadow, text decoration and draw style from a previous call when a cached layout is used. Fixed
+      <code translate="no" dir="ltr">DrawScope.drawText(TextLayoutResult, ...)</code>
+      overloads using the color, alpha, shadow, text decoration and draw style from a previous call when they are not specified. (
+      <a href="https://android-review.googlesource.com/#/q/I291012270994ff97eedc75951f0d319ea04c5180">I29101</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/404174137">b/404174137</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">MultiParagraph</code>
+      not applying a
+      <code translate="no" dir="ltr">ShaderBrush</code>
+      across the full text when there are more than two paragraphs, and prevented mutating reused
+      <code translate="no" dir="ltr">Shader</code>
+      instances. (
+      <a href="https://android-review.googlesource.com/#/q/Id42cd6de556b48b1b754e79eace27805d86e3f70">Id42cd</a>
+      )
+    </li>
+    <li>
+      Added new common
+      <code translate="no" dir="ltr">ClipEntry</code>
+      and
+      <code translate="no" dir="ltr">ClipMetadata</code>
+      methods to simplify
+      <code translate="no" dir="ltr">Clipboard</code>
+      usage in the common code (
+      <a href="https://android-review.googlesource.com/#/q/Ifc8ef425c39e3fbbf6aacf339757b4c2a497e70c">Ifc8ef</a>
+      )
+    </li>
+  </ul>

@@ -1,0 +1,140 @@
+libraryId: a2ui-compose
+groupId: androidx.a2ui
+version: 1.0.0-alpha03
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha03" data-text="Version 1.0.0-alpha03" tabindex="-1">Version 1.0.0-alpha03</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.a2ui.compose:compose-*:1.0.0-alpha03</code>
+    is released. Version 1.0.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..5086ec67fb0ed9263046241f1efff502af9cf5ba/a2ui/compose">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>
+      A new
+      <code translate="no" dir="ltr">androidx.a2ui.compose:compose-ui-tooling-preview</code>
+      artifact is available that provides APIs for rendering A2UI surfaces in Compose
+      <code translate="no" dir="ltr">@Preview</code>
+      s. With
+      <code translate="no" dir="ltr">A2uiPreviewParameterProvider</code>
+      or
+      <code translate="no" dir="ltr">rememberA2uiPreviewSurface</code>
+      , a preview creates an
+      <code translate="no" dir="ltr">A2uiSurfaceModel</code>
+      from an
+      <code translate="no" dir="ltr">A2uiCatalog</code>
+      and raw A2UI JSON protocol messages, so you can see how a catalog renders them without connecting to an agent. (
+      <a href="https://android-review.googlesource.com/#/q/I43315a52940961788f6ecc1cc497257b1f1894f7">I43315</a>
+      )
+    </li>
+  </ul>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      <p>
+        Removed
+        <code translate="no" dir="ltr">A2uiRuntimeCatalog</code>
+        . Moved
+        <code translate="no" dir="ltr">A2uiCoreCatalog</code>
+        ,
+        <code translate="no" dir="ltr">A2uiCoreComponentDefinition</code>
+        , and
+        <code translate="no" dir="ltr">A2uiCoreComponentDefinitionCollection</code>
+        from
+        <code translate="no" dir="ltr">a2ui-engine</code>
+        to
+        <code translate="no" dir="ltr">a2ui-model</code>
+        as
+        <code translate="no" dir="ltr">A2uiCatalogDefinition</code>
+        ,
+        <code translate="no" dir="ltr">A2uiComponentDefinition</code>
+        , and
+        <code translate="no" dir="ltr">A2uiComponentDefinitionCollection</code>
+        , together with
+        <code translate="no" dir="ltr">A2uiComponentDefinition.toSchema()</code>
+        .
+        <code translate="no" dir="ltr">androidx.a2ui.compose.runtime.A2uiMessageProcessor</code>
+        now takes
+        <code translate="no" dir="ltr">A2uiCatalogDefinition</code>
+        s.
+        <code translate="no" dir="ltr">A2uiCatalog</code>
+        now extends
+        <code translate="no" dir="ltr">A2uiCatalogDefinition</code>
+        , and the
+        <code translate="no" dir="ltr">A2uiCatalog</code>
+        factory function takes an optional
+        <code translate="no" dir="ltr">title</code>
+        and
+        <code translate="no" dir="ltr">description</code>
+        . Renamed
+        <code translate="no" dir="ltr">A2uiCoreCatalogSerializer</code>
+        to
+        <code translate="no" dir="ltr">A2uiCoreCatalogDefinitionSerializer</code>
+        and removed
+        <code translate="no" dir="ltr">obtainSerializer()</code>
+        ; use the constructor of the serializer instead. (
+        <a href="https://android-review.googlesource.com/#/q/Ifd5b76ef73fbeccd3e4907bf2923fec61df221c3">Ifd5b7</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/564575022">b/564575022</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Renamed
+        <code translate="no" dir="ltr">a2uiRuntimeMessageProcessor</code>
+        to
+        <code translate="no" dir="ltr">A2uiMessageProcessor</code>
+        . Removed
+        <code translate="no" dir="ltr">androidx.a2ui.compose.ui.A2uiMessageProcessor</code>
+        ; use
+        <code translate="no" dir="ltr">androidx.a2ui.compose.runtime.A2uiMessageProcessor</code>
+        instead. (
+        <a href="https://android-review.googlesource.com/#/q/Icb3a3c3fc8b679e6eea3b6c11c8003a91e7c9378">Icb3a3</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/564575022">b/564575022</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Renamed
+        <code translate="no" dir="ltr">A2uiProperty.dynamicValue</code>
+        to
+        <code translate="no" dir="ltr">dynamicAny</code>
+        , and
+        <code translate="no" dir="ltr">A2uiProperty.nested</code>
+        and
+        <code translate="no" dir="ltr">nestedList</code>
+        to
+        <code translate="no" dir="ltr">nestedObject</code>
+        and
+        <code translate="no" dir="ltr">nestedObjectList</code>
+        . (
+        <a href="https://android-review.googlesource.com/#/q/Ibd2986d2305dd0871a1b1f4f3afc8b13bbd067b4">Ibd298</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/552062007">b/552062007</a>
+        )
+      </p>
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed an
+      <code translate="no" dir="ltr">IllegalStateException</code>
+      ("Required property
+      <code translate="no" dir="ltr">&lt;key&gt;</code>
+      is missing.") thrown by
+      <code translate="no" dir="ltr">A2uiBasicCatalogV1</code>
+      components when the data behind a required dynamic binding is removed or becomes invalid while the component is still composed, for example while it animates out of a Material 3 container. (
+      <a href="https://android-review.googlesource.com/#/q/I4a5990594a12d91cd8a9b0d0c9692107e4cd4cf4">I4a599</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/582263795">b/582263795</a>
+      )
+    </li>
+  </ul>
