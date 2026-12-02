@@ -1,0 +1,217 @@
+libraryId: wear-compose
+groupId: androidx.wear
+version: 1.8.0-alpha05
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.8.0-alpha05" data-text="Version 1.8.0-alpha05" tabindex="-1">Version 1.8.0-alpha05</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.wear.compose:compose-*:1.8.0-alpha05</code>
+    is released. Version 1.8.0-alpha05 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/wear/compose">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Exposed
+      <code translate="no" dir="ltr">snapSegmentThreshold</code>
+      on
+      <code translate="no" dir="ltr">TransformingLazyColumnVisibleItemInfo</code>
+      so custom snapping behaviors can read each item's requested snap segment threshold. (
+      <a href="https://android-review.googlesource.com/#/q/Ic0fc217f7538686b1cff999f8795a47e4898894a">Ic0fc2</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">DrawCurvedToEdgeDefaults.Anchor</code>
+      for the recommended anchor angle (
+      <a href="https://android-review.googlesource.com/#/q/I65c730b2c14b7afc0244648a64bea6dfacad962e">I65c73</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">rememberTransformationSpec(vararg specs)</code>
+      recomputing on every recomposition and
+      <code translate="no" dir="ltr">ResponsiveTransformationSpec</code>
+      equality ignoring
+      <code translate="no" dir="ltr">screenSize</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ic2494652b0dccc017ef7ff6b51adee42f67b11f1">Ic2494</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">TransformingLazyColumnState.layoutInfo.reverseLayout</code>
+      reporting
+      <code translate="no" dir="ltr">false</code>
+      when
+      <code translate="no" dir="ltr">reverseLayout = true</code>
+      on an empty list, and fixed
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      item
+      <code translate="no" dir="ltr">scrollProgress</code>
+      , horizontal
+      <code translate="no" dir="ltr">contentPadding</code>
+      , and edge click threshold not updating when
+      <code translate="no" dir="ltr">state</code>
+      ,
+      <code translate="no" dir="ltr">LocalLayoutDirection</code>
+      , or
+      <code translate="no" dir="ltr">LocalDensity</code>
+      changes. (
+      <a href="https://android-review.googlesource.com/#/q/I72642e3029e229e62595da1720bfdc4823c6bd07">I72642</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">EdgeButton</code>
+      temporarily growing and shrinking back when deleting the last item of a
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      with placement animations. (
+      <a href="https://android-review.googlesource.com/#/q/Ie2dcdbe57537e6de9bfe5335507b57eb4e63a07d">Ie2dcd</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">ScrollIndicator(TransformingLazyColumnState)</code>
+      to remember its state adapter and update when
+      <code translate="no" dir="ltr">LocalReduceMotion</code>
+      or overscroll changes. (
+      <a href="https://android-review.googlesource.com/#/q/Ibbab3a9baac4ca5347f4b2d74292f649823608c7">Ibbab3</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">ResponsiveTransformationSpec</code>
+      ignoring custom
+      <code translate="no" dir="ltr">targetValue</code>
+      in
+      <code translate="no" dir="ltr">TransformationVariableSpec</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I696d726d43e1703e12afff729c46868123af264d">I696d7</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      edge item click visibility threshold when
+      <code translate="no" dir="ltr">reverseLayout</code>
+      is enabled or off-screen animated items are present. (
+      <a href="https://android-review.googlesource.com/#/q/I7e186f13d5bae4f119830e77870a0d370256669f">I7e186</a>
+      )
+    </li>
+    <li>
+      Removed unused direct dependencies from published Wear Compose libraries:
+      <code translate="no" dir="ltr">material-icons-core</code>
+      from
+      <code translate="no" dir="ltr">compose-material3</code>
+      ,
+      <code translate="no" dir="ltr">compose-foundation</code>
+      and
+      <code translate="no" dir="ltr">material-ripple</code>
+      from
+      <code translate="no" dir="ltr">compose-material-core</code>
+      , and
+      <code translate="no" dir="ltr">annotation</code>
+      from
+      <code translate="no" dir="ltr">compose-ui-tooling</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I7e521e37fbc0987050e685d12dd00e2132683120">I7e521</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where the system status bar could unexpectedly disappear when navigating between or popping multiple
+      <code translate="no" dir="ltr">AppScaffold</code>
+      instances sharing the same Activity window (whilst it is recommended to have an single
+      <code translate="no" dir="ltr">AppScaffold</code>
+      for your app, some apps needed to support multiple
+      <code translate="no" dir="ltr">AppScaffold</code>
+      s during Compose adoption). (
+      <a href="https://android-review.googlesource.com/#/q/I8c6d11193bc1824c1117c2fdeea90a7776de6524">I8c6d1</a>
+      )
+    </li>
+    <li>
+      One-handed gesture accessibility announcements now describe the gesture bound to the action using the system-provided gesture name, when available - otherwise, they fallback to the existing
+      <code translate="no" dir="ltr">double-pinch</code>
+      and
+      <code translate="no" dir="ltr">wrist-turn</code>
+      descriptions. (
+      <a href="https://android-review.googlesource.com/#/q/I0d3dc7fff8c9779e282ce03e7d4ff9ccae9a68d5">I0d3dc</a>
+      )
+    </li>
+    <li>
+      Clarified sample code and system status bar support levels for
+      <code translate="no" dir="ltr">Modifier.suppressStatusBar</code>
+      (
+      <a href="https://android-review.googlesource.com/#/q/I7d87bab2b365a410073793f7466b676b9faf0fcd">I7d87b</a>
+      )
+    </li>
+    <li>
+      Improved
+      <code translate="no" dir="ltr">ScalingLazyColumn</code>
+      performance by avoiding double composition of inline items during initial positioning. (
+      <a href="https://android-review.googlesource.com/#/q/Ica331f4644a83a6e845932b63443543a8ae3f57d">Ica331</a>
+      )
+    </li>
+    <li>
+      Fixed an issue in
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      where tall items could end up off-center after
+      <code translate="no" dir="ltr">scrollToItem</code>
+      ,
+      <code translate="no" dir="ltr">requestScrollToItem</code>
+      ,
+      <code translate="no" dir="ltr">animateScrollToItem</code>
+      , initial layout, or state restoration. (
+      <a href="https://android-review.googlesource.com/#/q/I0980685ec6b51605f88fce6a7994f67c52cd4fde">I09806</a>
+      )
+    </li>
+    <li>
+      <p>
+        <code translate="no" dir="ltr">FontVariation.Settings</code>
+        with the same settings in a different order are now equal, and
+        <code translate="no" dir="ltr">settings</code>
+        and
+        <code translate="no" dir="ltr">toString()</code>
+        may no longer follow the order the settings were passed in. (
+        <a href="https://android-review.googlesource.com/#/q/Idf8ca0dac2247ea5840ee4eb2f3e3f1f9ec426ce">Idf8ca</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixed delayed
+        <code translate="no" dir="ltr">TimeText</code>
+        restoration during predictive back in
+        <code translate="no" dir="ltr">SwipeDismissableNavHost</code>
+        . (
+        <a href="https://android-review.googlesource.com/#/q/I65765644ecbd27cd1dde17c2a52351d7302199cc">I65765</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Reduced memory used by the default Wear Compose Material3 typography: styles with identical font variation settings now share a single typeface. (
+        <a href="https://android-review.googlesource.com/#/q/If1a253f57fe038555b55a60fc6e61ad9e9717f70">If1a25</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Fixed
+        <code translate="no" dir="ltr">TimePicker</code>
+        confirm button not receiving focus when
+        <code translate="no" dir="ltr">initialSelection</code>
+        is
+        <code translate="no" dir="ltr">TimePickerSelection.ConfirmButton</code>
+        . (
+        <a href="https://android-review.googlesource.com/#/q/I518ff2c19b2222bf3eac8c024913e33ef6cd99cc">I518ff</a>
+        )
+      </p>
+    </li>
+  </ul>

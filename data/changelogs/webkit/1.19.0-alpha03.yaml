@@ -1,0 +1,80 @@
+libraryId: webkit
+groupId: androidx.webkit
+version: 1.19.0-alpha03
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.19.0-alpha03" data-text="Version 1.19.0-alpha03" tabindex="-1">Version 1.19.0-alpha03</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.webkit:webkit:1.19.0-alpha03</code>
+    is released. Version 1.19.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/webkit/webkit">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      <p>
+        Adds
+        <code translate="no" dir="ltr">NavigationParameters.Builder#setReferrer</code>
+        to set the referrer of a
+        <code translate="no" dir="ltr">WebViewCompat#navigate</code>
+        navigation. (
+        <a href="https://android-review.googlesource.com/#/q/I9f2772778760006f44e4947688b0fa2cbf53bbec">I9f277</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/408974593">b/408974593</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Added
+        <code translate="no" dir="ltr">androidx.webkit.WebGPU.getWGPUProcGetProcAddress(int, long)</code>
+        so the
+        <code translate="no" dir="ltr">androidx.webgpu</code>
+        library can perform the Dawn stable C ABI version handshake and obtain
+        <code translate="no" dir="ltr">WebGPU</code>
+        from Android System WebView. (
+        <a href="https://android-review.googlesource.com/#/q/I38efd0818ba49f49105b512f754b060bd5716f5e">I38efd</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Adds
+        <code translate="no" dir="ltr">SharedArrayBuffer</code>
+        which supplies a
+        <code translate="no" dir="ltr">ByteBuffer</code>
+        for the shared memory, this can be used in
+        <code translate="no" dir="ltr">WebMessageCompat</code>
+        for
+        <code translate="no" dir="ltr">WebViewCompat#postWebMessage</code>
+        and
+        <code translate="no" dir="ltr">JavaScriptReplyProxy#postMessage</code>
+        . (
+        <a href="https://android-review.googlesource.com/#/q/I54a6c8dca63185abf684aa2af1b7610e42a46eca">I54a6c</a>
+        ,
+        <a href="https://issuetracker.google.com/issues/552897761">b/552897761</a>
+        )
+      </p>
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed a
+      <code translate="no" dir="ltr">NullPointerException</code>
+      in
+      <code translate="no" dir="ltr">WebViewAssetLoader</code>
+      when handling opaque or malformed URIs (such as
+      <code translate="no" dir="ltr">about:blank</code>
+      ,
+      <code translate="no" dir="ltr">data:</code>
+      ,
+      <code translate="no" dir="ltr">blob:</code>
+      , or URIs missing a scheme, authority, or path). (
+      <a href="https://android-review.googlesource.com/#/q/Ib653b4c41800b487db2c26845705e579ca3626de">Ib653b</a>
+      )
+    </li>
+  </ul>

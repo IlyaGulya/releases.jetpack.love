@@ -1,0 +1,84 @@
+libraryId: compose-foundation
+groupId: androidx.compose
+version: 1.14.0-alpha02
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.14.0-alpha02" data-text="Version 1.14.0-alpha02" tabindex="-1">Version 1.14.0-alpha02</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.foundation:foundation-*:1.14.0-alpha02</code>
+    is released. Version 1.14.0-alpha02 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/foundation">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ComposeFoundationFlags.isLazyLayoutBringIntoViewContentPaddingEnabled</code>
+      flag (off by default) to control whether bring-into-view requests in lazy layouts account for main-axis
+      <code translate="no" dir="ltr">contentPadding</code>
+      when scrolling items into view. (
+      <a href="https://android-review.googlesource.com/#/q/I07f79b57568a0c6b65475cb78d887eb707bb0187">I07f79</a>
+      )
+    </li>
+    <li>
+      Fixed an
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      crash in
+      <code translate="no" dir="ltr">BasicTextField</code>
+      and Material
+      <code translate="no" dir="ltr">TextField</code>
+      when restoring a saved scroll position whose orientation no longer matches
+      <code translate="no" dir="ltr">singleLine</code>
+      . If needed, this behavior can be temporarily disabled by setting
+      <code translate="no" dir="ltr">ComposeFoundationFlags.isTextFieldScrollerOrientationRestoreFixEnabled = false</code>
+      before Compose is initialized. (
+      <a href="https://android-review.googlesource.com/#/q/I9709bb5ba123682617fa6884581e59e6e1af2ecf">I9709b</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/458518880">b/458518880</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ComposeFoundationFlags.isTextLookaheadOptimizationEnabled</code>
+      flag (default
+      <code translate="no" dir="ltr">false</code>
+      ). (
+      <a href="https://android-review.googlesource.com/#/q/If15006b93d9cf9f560e716ed3abb05de4dffb759">If1500</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed an
+      <code translate="no" dir="ltr">IllegalStateException</code>
+      when tapping Autofill in the text context menu after a
+      <code translate="no" dir="ltr">BasicTextField</code>
+      leaves composition. (
+      <a href="https://android-review.googlesource.com/#/q/Ie842fc79cb8cca6689e592521170d4267aca6f10">Ie842f</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/516844145">b/516844145</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/481087608">b/481087608</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/573893622">b/573893622</a>
+      )
+    </li>
+  </ul>
+  <p><strong>External Contribution</strong></p>
+  <ul>
+    <li>
+      Added new common
+      <code translate="no" dir="ltr">ClipEntry</code>
+      and
+      <code translate="no" dir="ltr">ClipMetadata</code>
+      methods to simplify
+      <code translate="no" dir="ltr">Clipboard</code>
+      usage in the common code (
+      <a href="https://android-review.googlesource.com/#/q/Ifc8ef425c39e3fbbf6aacf339757b4c2a497e70c">Ifc8ef</a>
+      )
+    </li>
+  </ul>

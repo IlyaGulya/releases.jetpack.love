@@ -499,6 +499,59 @@ changelogHtml: |
     </li>
   </ul>
   <h2 id="core-telecom_2" data-text="Core-telecom" tabindex="-1">Core-telecom</h2>
+  <h3 id="version_12_8" data-text="Version 1.2" tabindex="-1">Version 1.2</h3>
+  <h4 id="core-telecom-1.2.0-alpha01" data-text="Version 1.2.0-alpha01" tabindex="-1">Version 1.2.0-alpha01</h4>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.core:core-telecom:1.2.0-alpha01</code>
+    is released. Version 1.2.0-alpha01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/b44a77505e345a9f0af437b0405e3f6cd3b534b2..b3959b28e603e20ba6aabb4effcf1bec4cc99e73/core/core-telecom">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">CallAttributesCompat.contactUri</code>
+      and
+      <code translate="no" dir="ltr">CallAttributesCompat.isGroupCall</code>
+      to allow specifying a Contacts Provider or
+      <code translate="no" dir="ltr">VoIP</code>
+      contact directory URI and indicating whether a call is a group call. (
+      <a href="https://android-review.googlesource.com/#/q/Iddc59d31efc92fc347b9db923e9bf0354e013b4e">Iddc59</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed an issue on legacy (non-transactional) calls where
+      <code translate="no" dir="ltr">availableEndpoints</code>
+      could remain empty when Telecom delays or withholds
+      <code translate="no" dir="ltr">onCallAudioStateChanged</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ib46b07002647b7ea0987290f617c214227db9e0d">Ib46b0</a>
+      )
+    </li>
+    <li>
+      Normalized
+      <code translate="no" dir="ltr">DisconnectCause.UNKNOWN</code>
+      to
+      <code translate="no" dir="ltr">DisconnectCause.LOCAL</code>
+      and handled platform call aborts with
+      <code translate="no" dir="ltr">DisconnectCause.CANCELED</code>
+      in
+      <code translate="no" dir="ltr">onDisconnect</code>
+      so that platform-initiated disconnects report consistent causes across API levels. (
+      <a href="https://android-review.googlesource.com/#/q/I3049fd3a4c97f3d44ac8ee244f05253abe499259">I3049f</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where video calls on a Bluetooth headset could unexpectedly switch to speakerphone during transient audio route updates. (
+      <a href="https://android-review.googlesource.com/#/q/Ie435aa53b036e1fdaa01c188be3321d7155a3d20">Ie435a</a>
+      )
+    </li>
+  </ul>
   <h3 id="version_11_12" data-text="Version 1.1" tabindex="-1">Version 1.1</h3>
   <h4 id="core-telecom-1.1.0" data-text="Version 1.1.0" tabindex="-1">Version 1.1.0</h4>
   <p>November 04, 2026</p>

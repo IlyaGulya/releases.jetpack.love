@@ -1,0 +1,63 @@
+libraryId: test-backup
+groupId: androidx.test
+version: 1.0.0-alpha05
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha05" data-text="Version 1.0.0-alpha05" tabindex="-1">Version 1.0.0-alpha05</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.test.backup:backup:1.0.0-alpha05</code>
+    and
+    <code translate="no" dir="ltr">androidx.test.backup:backup-host:1.0.0-alpha05</code>
+    are released. Version 1.0.0-alpha05 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/a021adf44194ae86e596ae25ca43d5e4e18f6926..5086ec67fb0ed9263046241f1efff502af9cf5ba/test/backup">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>
+      Added recording of executed steps, device details, host logs, and backup rule diagnostics in backup and restore test reports, along with failure notices identifying the failed step and likely causes. (
+      <a href="https://android-review.googlesource.com/#/q/I6377c0c393279df1867fcb68e7d3eaf3358b92d7">I6377c</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">runBackupRestoreFlow</code>
+      to batch consecutive built-in
+      <code translate="no" dir="ltr">StorageDomain</code>
+      seed and verify actions on the same device into a single device run. (
+      <a href="https://android-review.googlesource.com/#/q/Ibed6a73f6d634b991690c582aac012bad0431d69">Ibed6a</a>
+      )
+    </li>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">BackupRestoreController</code>
+      so it no longer stops or launches the app UI before backup unless the package is in the stopped state. (
+      <a href="https://android-review.googlesource.com/#/q/I97f03db3f0ea398859a2e123e11af16d530bed24">I97f03</a>
+      )
+    </li>
+    <li>
+      Improved
+      <code translate="no" dir="ltr">BackupTransportMode.LOCAL</code>
+      backup and restore speed in
+      <code translate="no" dir="ltr">performBackup</code>
+      ,
+      <code translate="no" dir="ltr">performRestore</code>
+      , and
+      <code translate="no" dir="ltr">runBackupRestoreFlow</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I5f2856bc182b1c349e4c9e206361602e34b37218">I5f285</a>
+      )
+    </li>
+    <li>
+      Upgraded Guava in
+      <code translate="no" dir="ltr">androidx.test.backup:backup-host</code>
+      to version 33.7.2-jre to remediate a vulnerability. (
+      <a href="https://android-review.googlesource.com/#/q/Ic2d4906b038e63ffd375d145469198bd9ec4b8bc">Ic2d490</a>
+      )
+    </li>
+  </ul>

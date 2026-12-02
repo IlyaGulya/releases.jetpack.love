@@ -1,0 +1,67 @@
+libraryId: text-vertical
+groupId: androidx.text-vertical
+version: 1.0.0-rc01
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-rc01" data-text="Version 1.0.0-rc01" tabindex="-1">Version 1.0.0-rc01</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.text:text-vertical:1.0.0-rc01</code>
+    and
+    <code translate="no" dir="ltr">androidx.text:text-vertical-compose:1.0.0-rc01</code>
+    are released. Version 1.0.0-rc01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3566803898b060d7136357220affc9ece8236019..e98d49b4b7f02a9419018c1fabd18ed8fb8a3b35/text">these commits</a>
+    .
+  </p>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">VerticalText</code>
+      so empty text reserves
+      <code translate="no" dir="ltr">minColumns</code>
+      width, columns past
+      <code translate="no" dir="ltr">maxColumns</code>
+      no longer draw or add height, and every
+      <code translate="no" dir="ltr">TextOverflow</code>
+      except
+      <code translate="no" dir="ltr">Visible</code>
+      clips.
+      <code translate="no" dir="ltr">VerticalText</code>
+      now throws
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      when
+      <code translate="no" dir="ltr">minColumns</code>
+      or
+      <code translate="no" dir="ltr">maxColumns</code>
+      is negative or
+      <code translate="no" dir="ltr">minColumns</code>
+      is greater than
+      <code translate="no" dir="ltr">maxColumns</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I3969e2362454b45a8f7be681a3856604f003b33e">I3969e</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/571750156">b/571750156</a>
+      )
+    </li>
+    <li>
+      Fixed a crash where
+      <code translate="no" dir="ltr">VerticalTextLayout</code>
+      threw
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      when
+      <code translate="no" dir="ltr">start == end</code>
+      , including empty text, or when a ruby or tate-chu-yoko run taller than the height constraint ended the text or a paragraph. It now returns a layout with zero lines and zero width for an empty range.
+      <code translate="no" dir="ltr">VerticalTextLayout</code>
+      now throws
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      for a negative
+      <code translate="no" dir="ltr">start</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ifc14cc29bb3ffe7ee200b7707a3c5122f8b22591">Ifc14c</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/571750156">b/571750156</a>
+      )
+    </li>
+  </ul>

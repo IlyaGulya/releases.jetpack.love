@@ -1,0 +1,351 @@
+libraryId: compose-remote
+groupId: androidx.compose
+version: 1.0.0-alpha25
+releaseDate: 2026-12-02
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha25" data-text="Version 1.0.0-alpha25" tabindex="-1">Version 1.0.0-alpha25</h3>
+  <p>December 02, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.remote:remote-*:1.0.0-alpha25</code>
+    is released. Version 1.0.0-alpha25 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..5086ec67fb0ed9263046241f1efff502af9cf5ba/compose/remote">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>
+      Added experimental clip-path support via the
+      <code translate="no" dir="ltr">MODIFIER_CLIP_PATH</code>
+      operation,
+      <code translate="no" dir="ltr">RemoteComposeWriter.addClipPathModifier</code>
+      , and
+      <code translate="no" dir="ltr">PathShape</code>
+      (internal/restricted APIs). (
+      <a href="https://android-review.googlesource.com/#/q/I5d1f326f9d9f0296ac70bcea2dae4c64aede4d65">I5d1f3</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I43e4ce2d8d567e6a0ab96788cce9733192dc6f54">I43e4c</a>
+      )
+    </li>
+  </ul>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">RemoteSerializationCodeGenerator</code>
+      in
+      <code translate="no" dir="ltr">remote-generator</code>
+      for generating wire bindings. (
+      <a href="https://android-review.googlesource.com/#/q/I3b01ead2ff3405ce971f27aa23731f00e17daebe">I3b01e</a>
+      )
+    </li>
+    <li>
+      Promoted
+      <code translate="no" dir="ltr">LocalRemoteLayoutDirection</code>
+      to public API. (
+      <a href="https://android-review.googlesource.com/#/q/Ic6b9136ee50d517ab82e53fa5cfdcdd66b71f10b">Ic6b91</a>
+      )
+    </li>
+    <li>
+      Renamed
+      <code translate="no" dir="ltr">RemoteState</code>
+      and
+      <code translate="no" dir="ltr">MutableRemoteState</code>
+      to
+      <code translate="no" dir="ltr">RemoteValue</code>
+      and
+      <code translate="no" dir="ltr">MutableRemoteValue</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ib12807a1c0525ff3ebea75c41c42ec61a26ea802">Ib1280</a>
+      )
+    </li>
+    <li>
+      Converted
+      <code translate="no" dir="ltr">RemoteFloat</code>
+      ,
+      <code translate="no" dir="ltr">RemoteString</code>
+      , and other
+      <code translate="no" dir="ltr">Remote*</code>
+      /
+      <code translate="no" dir="ltr">MutableRemote*</code>
+      state types to sealed interfaces and made
+      <code translate="no" dir="ltr">BaseRemoteState</code>
+      internal. (
+      <a href="https://android-review.googlesource.com/#/q/Iaa7728dac17d1e8ae7b809b8087585b7da8e5b3d">Iaa772</a>
+      )
+    </li>
+    <li>
+      Renamed
+      <code translate="no" dir="ltr">RemoteStateLayout</code>
+      to
+      <code translate="no" dir="ltr">RemoteAllStatesLayout</code>
+      and replaced
+      <code translate="no" dir="ltr">vararg states</code>
+      with
+      <code translate="no" dir="ltr">stateCount</code>
+      on the
+      <code translate="no" dir="ltr">RemoteInt</code>
+      overload. (
+      <a href="https://android-review.googlesource.com/#/q/I1987f4c99c27fc09df5052a89ab693616c080aaa">I1987f</a>
+      )
+    </li>
+    <li>
+      Made
+      <code translate="no" dir="ltr">RemoteTimeVariables.epochSecond</code>
+      and
+      <code translate="no" dir="ltr">RemoteTimeVariables.animationDeltaTime</code>
+      internal. (
+      <a href="https://android-review.googlesource.com/#/q/Id23776cab01105df6da91d6a241b8159bc31c072">Id2377</a>
+      )
+    </li>
+    <li>
+      Changed
+      <code translate="no" dir="ltr">RemoteModifier.clickable</code>
+      ,
+      <code translate="no" dir="ltr">RemoteSemanticsProperties.Enabled</code>
+      , and
+      <code translate="no" dir="ltr">RemoteSemanticsPropertyReceiver.isEnabled</code>
+      (renamed from
+      <code translate="no" dir="ltr">enabled</code>
+      ) to take
+      <code translate="no" dir="ltr">RemoteBoolean</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I47f8637e3ff84a25f332fecde92e98ebc4a89d51">I47f86</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/Ia8fc31c28547dbf2386a5b2fe8be8604343544f3">Ia8fc3</a>
+      )
+    </li>
+    <li>
+      Removed primitive
+      <code translate="no" dir="ltr">Float</code>
+      overloads for
+      <code translate="no" dir="ltr">RemoteCollapsibleColumnScope.weight</code>
+      ,
+      <code translate="no" dir="ltr">RemoteCollapsibleRowScope.weight</code>
+      , and
+      <code translate="no" dir="ltr">RemoteScrollState</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I036ac58036f57cf7cf6688bd394e94a79bf65af1">I036ac</a>
+      )
+    </li>
+    <li>
+      Removed redundant
+      <code translate="no" dir="ltr">createNamedRemoteImageBitmap</code>
+      overloads and
+      <code translate="no" dir="ltr">rememberNamedRemoteImageBitmap</code>
+      ; use
+      <code translate="no" dir="ltr">remember { RemoteImageBitmap.createNamedRemoteImageBitmap(name, defaultValue, domain) }</code>
+      instead. (
+      <a href="https://android-review.googlesource.com/#/q/If4bdd636aa85ead83dd19a04037a32b372d4e4f6">If4bdd</a>
+      )
+    </li>
+    <li>
+      Introduced sealed
+      <code translate="no" dir="ltr">RemoteBoxScope</code>
+      for
+      <code translate="no" dir="ltr">RemoteBox</code>
+      and
+      <code translate="no" dir="ltr">RemoteFitBox</code>
+      , replaced
+      <code translate="no" dir="ltr">RemoteFitBox</code>
+      's
+      <code translate="no" dir="ltr">horizontalAlignment</code>
+      /
+      <code translate="no" dir="ltr">verticalArrangement</code>
+      parameters with
+      <code translate="no" dir="ltr">contentAlignment: RemoteAlignment</code>
+      , converted
+      <code translate="no" dir="ltr">RemoteColumnScope</code>
+      ,
+      <code translate="no" dir="ltr">RemoteRowScope</code>
+      ,
+      <code translate="no" dir="ltr">RemoteCollapsibleColumnScope</code>
+      ,
+      <code translate="no" dir="ltr">RemoteCollapsibleRowScope</code>
+      , and
+      <code translate="no" dir="ltr">RemoteStateScope</code>
+      to sealed interfaces, moved
+      <code translate="no" dir="ltr">RemoteModifier.alignByBaseline()</code>
+      onto
+      <code translate="no" dir="ltr">RemoteRowScope</code>
+      , renamed
+      <code translate="no" dir="ltr">RemoteStateScope.remoteDensity</code>
+      to
+      <code translate="no" dir="ltr">density</code>
+      , and renamed constant conversion helpers (
+      <code translate="no" dir="ltr">asConstantColor*</code>
+      ,
+      <code translate="no" dir="ltr">asDp*</code>
+      ,
+      <code translate="no" dir="ltr">asConstantTextUnit*</code>
+      ) to
+      <code translate="no" dir="ltr">toConstantColor*</code>
+      ,
+      <code translate="no" dir="ltr">toConstantDp*</code>
+      , and
+      <code translate="no" dir="ltr">toConstantTextUnit*</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I3e7b9e5843dc36f8c0c1902e431ebe02ef93b7d6">I3e7b9</a>
+      )
+    </li>
+    <li>
+      Moved
+      <code translate="no" dir="ltr">RemoteTimeDefaults</code>
+      to
+      <code translate="no" dir="ltr">RemoteTimeTextDefaults</code>
+      in
+      <code translate="no" dir="ltr">androidx.wear.compose.remote:remote-material3</code>
+      , converted
+      <code translate="no" dir="ltr">RemoteDensityBehavior</code>
+      to a value class, deprecated
+      <code translate="no" dir="ltr">createCreationDisplayInfo</code>
+      in favor of
+      <code translate="no" dir="ltr">createRemoteCreationDisplayInfo</code>
+      , sealed
+      <code translate="no" dir="ltr">RemoteAlignment</code>
+      and
+      <code translate="no" dir="ltr">RemoteSemanticsPropertyReceiver</code>
+      , renamed
+      <code translate="no" dir="ltr">RemotePaddingValues</code>
+      <code translate="no" dir="ltr">leftPadding</code>
+      /
+      <code translate="no" dir="ltr">rightPadding</code>
+      to
+      <code translate="no" dir="ltr">startPadding</code>
+      /
+      <code translate="no" dir="ltr">endPadding</code>
+      , updated
+      <code translate="no" dir="ltr">RemoteDrawScope.drawTextOnCircle</code>
+      to take
+      <code translate="no" dir="ltr">center: RemoteOffset</code>
+      , replaced
+      <code translate="no" dir="ltr">RemoteSize.offsetSize</code>
+      with
+      <code translate="no" dir="ltr">minus</code>
+      , renamed
+      <code translate="no" dir="ltr">RemoteOutline.Rounded.offset</code>
+      to
+      <code translate="no" dir="ltr">topLeft</code>
+      , removed redundant
+      <code translate="no" dir="ltr">RemotePathScope</code>
+      aliases (
+      <code translate="no" dir="ltr">cubicTo</code>
+      ,
+      <code translate="no" dir="ltr">quadraticTo</code>
+      ,
+      <code translate="no" dir="ltr">relative*</code>
+      ), consolidated
+      <code translate="no" dir="ltr">RemoteModifier.animationSpec</code>
+      overloads and removed
+      <code translate="no" dir="ltr">remoteFadeIn</code>
+      /
+      <code translate="no" dir="ltr">remoteFadeOut</code>
+      , added
+      <code translate="no" dir="ltr">RemoteVisibility</code>
+      with a
+      <code translate="no" dir="ltr">RemoteModifier.visibility(RemoteEnum&lt;RemoteVisibility&gt;)</code>
+      overload, replaced
+      <code translate="no" dir="ltr">RemotePaint.Companion.invoke</code>
+      with top-level
+      <code translate="no" dir="ltr">RemotePaint</code>
+      , and removed
+      <code translate="no" dir="ltr">Color.asRemoteColor</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ia8fc31c28547dbf2386a5b2fe8be8604343544f3">Ia8fc3</a>
+      )
+    </li>
+    <li>
+      Annotated pure
+      <code translate="no" dir="ltr">RemoteModifier</code>
+      ,
+      <code translate="no" dir="ltr">RemoteArrangement.spacedBy</code>
+      , and value/shape factory APIs with
+      <code translate="no" dir="ltr">@Stable</code>
+      and added structural
+      <code translate="no" dir="ltr">equals</code>
+      /
+      <code translate="no" dir="ltr">hashCode</code>
+      to
+      <code translate="no" dir="ltr">RemoteModifier.Element</code>
+      implementations and value types (
+      <code translate="no" dir="ltr">RemoteTextStyle</code>
+      ,
+      <code translate="no" dir="ltr">RemoteSize</code>
+      ,
+      <code translate="no" dir="ltr">RemoteRoundedCornerShape</code>
+      ,
+      <code translate="no" dir="ltr">RemoteOutline</code>
+      ,
+      <code translate="no" dir="ltr">RemoteCreationDisplayInfo</code>
+      ). (
+      <a href="https://android-review.googlesource.com/#/q/Id012ba62d1350cdf0e401bfceb582610a45d6d6d">Id012b</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/Ia8fc31c28547dbf2386a5b2fe8be8604343544f3">Ia8fc3</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed a
+      <code translate="no" dir="ltr">StringIndexOutOfBoundsException</code>
+      when measuring multi-line text ending with a trailing newline. (
+      <a href="https://android-review.googlesource.com/#/q/I53522036d5451fba00854cd3996329c5784bf9c8">I53522</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">RootLayoutComponent</code>
+      re-applying root data operations during root bounds animations, which reset updated document values. (
+      <a href="https://android-review.googlesource.com/#/q/If1ae5346d717f808429c0895ea57fa78e970fc20">If1ae5</a>
+      )
+    </li>
+    <li>
+      Fixed a byte sign-extension bug in
+      <code translate="no" dir="ltr">RemoteBitmapDecoder</code>
+      for
+      <code translate="no" dir="ltr">TYPE_RAW8888</code>
+      bitmaps that corrupted color and alpha channels. (
+      <a href="https://android-review.googlesource.com/#/q/Ib646d217551ba208341b00c676da90e82c628720">Ib646d</a>
+      )
+    </li>
+    <li>
+      Fixed duplicate
+      <code translate="no" dir="ltr">NamedVariable</code>
+      emission when a named remote value is read both inside and outside a
+      <code translate="no" dir="ltr">RemoteCanvas</code>
+      or
+      <code translate="no" dir="ltr">drawWithContent</code>
+      block, and now throw
+      <code translate="no" dir="ltr">IllegalStateException</code>
+      on duplicate qualified variable names within a document. (
+      <a href="https://android-review.googlesource.com/#/q/Ife0aa552345c0e41d9d2f00a597dbcf440d3e47d">Ife0aa</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">RemoteComposeNode</code>
+      ignoring nested
+      <code translate="no" dir="ltr">LocalRemoteLayoutDirection</code>
+      overrides for
+      <code translate="no" dir="ltr">RemoteText</code>
+      and
+      <code translate="no" dir="ltr">padding</code>
+      modifiers. (
+      <a href="https://android-review.googlesource.com/#/q/I0fcb78a8b525726fb3b28c8ab5a95cf23787f666">I0fcb7</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">equals</code>
+      and
+      <code translate="no" dir="ltr">hashCode</code>
+      for
+      <code translate="no" dir="ltr">RemoteEnum</code>
+      and mutable vs. read-only remote values wrapping the same
+      <code translate="no" dir="ltr">RemoteInt</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I33f49745e0262343e15cb98545bd41d15c1e418a">I33f49</a>
+      )
+    </li>
+  </ul>
