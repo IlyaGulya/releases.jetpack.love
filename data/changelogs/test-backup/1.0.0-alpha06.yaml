@@ -1,0 +1,78 @@
+libraryId: test-backup
+groupId: androidx.test
+version: 1.0.0-alpha06
+releaseDate: 2026-12-03
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha06" data-text="Version 1.0.0-alpha06" tabindex="-1">Version 1.0.0-alpha06</h3>
+  <p>December 03, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.test.backup:backup:1.0.0-alpha06</code>
+    and
+    <code translate="no" dir="ltr">androidx.test.backup:backup-host:1.0.0-alpha06</code>
+    are released. Version 1.0.0-alpha06 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..d41a274a0997f9c58c0a49be06e85e8e21e27be1/test/backup">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">BackupRestoreController.reinstallApp</code>
+      and
+      <code translate="no" dir="ltr">AppResetMode</code>
+      . With
+      <code translate="no" dir="ltr">AppResetMode.REINSTALL</code>
+      ,
+      <code translate="no" dir="ltr">runBackupRestoreFlow</code>
+      reinstalls the app before the restore instead of clearing its data.
+      <code translate="no" dir="ltr">AppResetMode.REINSTALL</code>
+      can't be used with
+      <code translate="no" dir="ltr">BackupTransportMode.LOCAL</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I26f04811fd423d674ea285a3ac826bd91aaff583">I26f04</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">StorageDomain.CustomData</code>
+      takes
+      <code translate="no" dir="ltr">populateArgs</code>
+      and
+      <code translate="no" dir="ltr">verifyArgs</code>
+      , one for each action, instead of
+      <code translate="no" dir="ltr">args</code>
+      : pass both, or neither.
+      <code translate="no" dir="ltr">BackupRestoreExtension.resolveParameter</code>
+      and
+      <code translate="no" dir="ltr">supportsParameter</code>
+      now take non-null parameters. (
+      <a href="https://android-review.googlesource.com/#/q/I2ec386fec0197cd290f6478572f867802a96d380">I2ec38</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Backups in
+      <code translate="no" dir="ltr">BackupTransportMode.CLOUD_UNENCRYPTED</code>
+      no longer include authentication data, such as restore credentials. (
+      <a href="https://android-review.googlesource.com/#/q/I0ec4048cce99f04cbeb79e5768737575054a9d9e">I0ec40</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">performBackup</code>
+      and
+      <code translate="no" dir="ltr">performRestore</code>
+      now succeed when a backup has only authentication data, such as a restore credential: for a device-to-device backup of an app with
+      <code translate="no" dir="ltr">android:allowBackup=false</code>
+      , and for a restore whose app data is skipped.
+      <code translate="no" dir="ltr">runBackupRestoreFlow</code>
+      still fails then, unless all its storage domains are
+      <code translate="no" dir="ltr">CustomData</code>
+      or
+      <code translate="no" dir="ltr">ExcludedData</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I83f5564d4903323bf7031d2c6776cd879e5a7e89">I83f55</a>
+      )
+    </li>
+  </ul>
