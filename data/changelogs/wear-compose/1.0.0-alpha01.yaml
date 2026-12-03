@@ -1,29 +1,42 @@
 libraryId: wear-compose
 groupId: androidx.wear
 version: 1.0.0-alpha01
-releaseDate: 2021-07-01
+releaseDate: 2023-03-22
 #language=html
 changelogHtml: |
-  <h3 id="1.0.0-alpha01" data-text="Version 1.0.0-alpha01" tabindex="-1">Version 1.0.0-alpha01</h3>
-  <p>July 1, 2021</p>
+  <h3 id="material3-1.0.0-alpha01" data-text="Version 1.0.0-alpha01" tabindex="-1">Version 1.0.0-alpha01</h3>
+  <p>March 22, 2023</p>
   <p>
-    <code translate="no" dir="ltr">androidx.wear.compose:compose-foundation:1.0.0-alpha01</code>
-    and
-    <code translate="no" dir="ltr">androidx.wear.compose:compose-material:1.0.0-alpha01</code>
-    are released.
-    <a href="https://android.googlesource.com/platform/frameworks/support/+log/19ae3a88ff0824d615355b492cb56049e16991f2/wear/compose">Version 1.0.0-alpha01 contains these commits.</a>
+    <code translate="no" dir="ltr">androidx.wear.compose:compose-material3:1.0.0-alpha01</code>
+    is released.
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5e7d256f82fbafb6d059ab7b18fddd87c7531553/wear/compose/compose-material3">Version 1.0.0-alpha01 contains these commits.</a>
   </p>
   <p><strong>New Features</strong></p>
-  <p>Wear Compose is a Kotlin, Compose-based library that supports Wear Material design, an extension of Material Design for WearOS wearables. This first alpha release contains early, functional implementations of the following:</p>
   <ul>
-    <li>Material theme - configures the colors, typography and shapes consistently across the components used from this library.</li>
-    <li>Chip, CompactChip - chips are stadium shaped and variations are available to take icon, label and secondary label content.</li>
-    <li>- ToggleChip, SplitToggleChip - a specialized type of chip that includes a slot for a bi-state toggle icon such as a radio button or checkbox. In addition, the SplitToggleChip has two tappable areas, one clickable and one toggleable.</li>
-    <li>Button, CompactButton - buttons are circular in shape, with a single content slot for an icon or minimal text (maximum 3 characters).</li>
-    <li>ToggleButton - a button that turns an action on or off, with a single slot for icon or minimal text (maximum 3 characters).</li>
-    <li>Card, AppCard - rectangular shaped with rounded corners, offering slots for content such as app icon, time, title and body.</li>
+    <li>
+      <p>Material 3 is the next evolution of Material Design and includes updated theming and redesigned components. Material 3 on Wear Compose is designed to be cohesive with the Material 3 Compose library on Android. This first alpha release contains early, functional implementations of the following:</p>
+
+      <ul>
+        <li>
+          Material theme - configures the color scheme, typography and shapes consistently across components in the library. The Material3 theme has revised colors which support accessible contrast. (
+          <a href="https://android-review.googlesource.com/#/q/I8400524e8aaa1d3231571a1e29ba75850cc7f9ab">I84005</a>
+          )
+        </li>
+        <li>
+          Text/Icon - building blocks for Wear Compose apps (
+          <a href="https://android.googlesource.com/platform/frameworks/support/+/2b07cd3007cc2a2afd2e730e46cd584ccafab343">I8e06a</a>
+          )
+        </li>
+      </ul>
+    </li>
+    <li>
+      <p>
+        We will continue to develop Wear Material (
+        <code translate="no" dir="ltr">androidx.wear.compose:compose-material</code>
+        ) and Wear Material 3 (
+        <code translate="no" dir="ltr">androidx.wear.compose:compose-material3</code>
+        ) in parallel. Future material3 releases will extend the widget set to include other familiar components from Compose for Wear OS, such as buttons, pickers, and sliders.
+      </p>
+    </li>
+    <li><p>The Wear Material and Wear Material 3 libraries are mutually exclusive and should not be mixed in the same app, primarily because they reference different themes which would lead to unexpected inconsistencies.</p></li>
   </ul>
-  <p>Future releases will extend the Widget set adding support for Wear Material Design pickers, sliders, lists, page indicators, dialogs, scroll rsb indicators, toasts and more.</p>
-  <p>Additionally support will be provided for other Wearable Specific features such as curved layouts and text, as well as scaffolding to make it easy for developers to build Wearable apps/overlays.</p>
-  <p>Wear Compose Material is designed with the same principles as Compose Material, although being targeted at wearables. The Wear Compose Material library should be used in place of the Compose Material library when building for a Wearable device.</p>
-  <p>The two “Material” libraries should be considered mutually exclusive and should not be mixed in the same app. If developers find themselves including the Compose Material library in their dependencies it would suggest that either a) there are components missing from the Wear Compose Material library, please let us know what you need, or b) are using a component that we do not recommend for use on a Wearable Device.</p>
