@@ -1,0 +1,61 @@
+libraryId: wear-compose-remote
+groupId: androidx.wear
+version: 1.0.0-alpha18
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha18" data-text="Version 1.0.0-alpha18" tabindex="-1">Version 1.0.0-alpha18</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.wear.compose.remote:remote-material3:1.0.0-alpha18</code>
+    is released. Version 1.0.0-alpha18 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/wear/compose/remote/remote-material3">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>
+      Added support for Compose Testing v2 (
+      <code translate="no" dir="ltr">ComposeUiTest</code>
+      ) by introducing
+      <code translate="no" dir="ltr">RemoteBaseContentTester</code>
+      and
+      <code translate="no" dir="ltr">RemoteContentTester</code>
+      to decouple content creation and playback from JUnit4 test rules (
+      <a href="https://android-review.googlesource.com/q/Id0fbe5cca89858ec9a1e94fdaed8a4cba5866bb8">Id0fbe5</a>
+      ).
+    </li>
+  </ul>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">RemoteLinearProgressIndicator</code>
+      ,
+      <code translate="no" dir="ltr">RemoteSelectionButton</code>
+      , and
+      <code translate="no" dir="ltr">RemoteSlider</code>
+      to use
+      <code translate="no" dir="ltr">LocalRemoteLayoutDirection</code>
+      instead of the Compose UI
+      <code translate="no" dir="ltr">LocalLayoutDirection</code>
+      to support remote layout direction propagation (
+      <a href="https://android-review.googlesource.com/q/I1ae140337030dba412ff84dbc4fb29eced778403">I1ae140</a>
+      ).
+    </li>
+  </ul>
+  <p><strong>External Contribution</strong></p>
+  <ul>
+    <li>
+      <code translate="no" dir="ltr">RemoteEdgeButton</code>
+      now reserves
+      <code translate="no" dir="ltr">RemoteEdgeButtonDefaults.VerticalPadding</code>
+      above and below its container, matching Wear Compose Material 3
+      <code translate="no" dir="ltr">EdgeButton</code>
+      , so it no longer touches the bottom edge of the screen and caller-specified heights include this padding. (
+      <a href="https://android-review.googlesource.com/#/q/I262c17539fb70fca25658e33a54c0f6be1fb9a42">I262c1</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/591108220">b/591108220</a>
+      )
+    </li>
+  </ul>

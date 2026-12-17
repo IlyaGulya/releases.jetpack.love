@@ -1,0 +1,120 @@
+libraryId: xr-projected
+groupId: androidx.xr
+version: 1.0.0-alpha16
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha16" data-text="Version 1.0.0-alpha16" tabindex="-1">Version 1.0.0-alpha16</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.xr.projected:projected:1.0.0-alpha16</code>
+    ,
+    <code translate="no" dir="ltr">androidx.xr.projected:projected-binding:1.0.0-alpha16</code>
+    , and
+    <code translate="no" dir="ltr">androidx.xr.projected:projected-testing:1.0.0-alpha16</code>
+    are released. Version 1.0.0-alpha16 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/80754c2dae3e8c65a9b7579c45e56f0e47e38640..0552112544b1ce8afbcdf72a54b98e542547cfe1/xr/projected">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added a
+      <code translate="no" dir="ltr">ProjectedDeviceController.addBatteryStateChangedListener</code>
+      overload that takes only the listener, and deprecated the overload that also takes a
+      <code translate="no" dir="ltr">CoroutineContext</code>
+      . Listeners run on the dispatcher of the optional
+      <code translate="no" dir="ltr">CoroutineContext</code>
+      passed to
+      <code translate="no" dir="ltr">ProjectedDeviceController.create</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ie50a36af7be2c3021015e9580bfae7fba35dc927">Ie50a3</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ProjectedDisplayController.addPresentationModeChangedListener</code>
+      and
+      <code translate="no" dir="ltr">removePresentationModeChangedListener</code>
+      overloads that take a Kotlin lambda, which runs on the dispatcher of the optional
+      <code translate="no" dir="ltr">CoroutineContext</code>
+      passed to
+      <code translate="no" dir="ltr">ProjectedDisplayController.create</code>
+      , and deprecated the overloads that take a
+      <code translate="no" dir="ltr">Consumer</code>
+      . Behavior change: existing Kotlin code that passes a lambda to
+      <code translate="no" dir="ltr">addPresentationModeChangedListener</code>
+      now calls the new overload without a deprecation warning, so the listener no longer runs on the main thread by default. To keep it on the main thread, pass a main-thread dispatcher such as
+      <code translate="no" dir="ltr">Dispatchers.Main</code>
+      to
+      <code translate="no" dir="ltr">create</code>
+      . Adding the same listener twice is now a no-op, and
+      <code translate="no" dir="ltr">close()</code>
+      removes all presentation mode listeners. (
+      <a href="https://android-review.googlesource.com/#/q/I794d341e888a33d5aba5dd2ee8f8645d1eed75d8">I794d3</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ProjectedActivityCompat.addProjectedInputEventListener</code>
+      and
+      <code translate="no" dir="ltr">removeProjectedInputEventListener</code>
+      , and deprecated
+      <code translate="no" dir="ltr">ProjectedActivityCompat.projectedInputEvents</code>
+      . Listeners run on the dispatcher of the optional
+      <code translate="no" dir="ltr">CoroutineContext</code>
+      passed to
+      <code translate="no" dir="ltr">ProjectedActivityCompat.create</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ifcca9acb86ef4183f328dc0a174ea2dcfd1c8cb4">Ifcca9</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">ProjectedTestRule</code>
+      device disconnect and teardown. (
+      <a href="https://android-review.googlesource.com/#/q/I61429da11b4ef2b15c1e56b2ef14463e3d304ced">I61429</a>
+      )
+    </li>
+    <li>
+      Fixed race conditions and dropped updates in
+      <code translate="no" dir="ltr">ProjectedContext.isProjectedDeviceConnected()</code>
+      by synchronizing state evaluation across concurrent callbacks, evaluating initial state after listener registration, and conflating emissions so slow collectors retain the latest connectivity state. (
+      <a href="https://android-review.googlesource.com/q/I347c54e0f8841ac292ceed5447f294cbca39a566">I347c54</a>
+      ,
+      <a href="https://android-review.googlesource.com/q/I143c6a2e1056445c0f624fbe2b5be95766c3a3f2">I143c6a</a>
+      )
+    </li>
+    <li>
+      Fixed in-flight host permission dialogs remaining open when the projected device disconnects or changes on API 36+, and preserved permission request state across configuration changes and invalid-device errors. (
+      <a href="https://android-review.googlesource.com/q/I5eee1f82aaf7255f5c1343016c0bb4c9507aba0c">I5eee1f</a>
+      )
+    </li>
+    <li>
+      Fixed race conditions in
+      <code translate="no" dir="ltr">ProjectedServiceConnection</code>
+      by synchronizing state transitions, scoping
+      <code translate="no" dir="ltr">linkToDeath</code>
+      /
+      <code translate="no" dir="ltr">unlinkToDeath</code>
+      lifecycles to the active connection and binder, and ensuring atomic disconnection and cleanup on failures or timeouts. (
+      <a href="https://android-review.googlesource.com/q/Ic6aeeef5b9895d079a2451e0b4b70b0fb3e49feb">Ic6aeee</a>
+      )
+    </li>
+    <li>
+      Upgraded the
+      <code translate="no" dir="ltr">com.google.guava:guava</code>
+      dependency constraint in
+      <code translate="no" dir="ltr">projected-testing</code>
+      to
+      <code translate="no" dir="ltr">33.7.2-jre</code>
+      to remediate
+      <code translate="no" dir="ltr">CVE-2026-102554</code>
+      . (
+      <a href="https://android-review.googlesource.com/q/I6137e2d444fa24d6554f827910e647c0b476d85f">I6137e2</a>
+      )
+    </li>
+  </ul>

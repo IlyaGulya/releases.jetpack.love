@@ -1,0 +1,161 @@
+libraryId: compose-foundation
+groupId: androidx.compose
+version: 1.14.0-alpha03
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.14.0-alpha03" data-text="Version 1.14.0-alpha03" tabindex="-1">Version 1.14.0-alpha03</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.foundation:foundation-*:1.14.0-alpha03</code>
+    is released. Version 1.14.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/foundation">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Fixed false semantics overflow checks in
+      <code translate="no" dir="ltr">BasicText</code>
+      and added
+      <code translate="no" dir="ltr">ComposeFoundationFlags.isParagraphLayoutCacheStaleDirectionFixEnabled</code>
+      (disabled by default) to guard fixing stale text direction after intrinsic queries. (
+      <a href="https://android-review.googlesource.com/#/q/I8b9fb74c6993cf15dccbb12154dbe57ab729447a">I8b9fb</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ComposeFoundationFlags.isBasicTextInlineContentOptimizationEnabled</code>
+      for
+      <code translate="no" dir="ltr">BasicText</code>
+      inline content layout optimizations. (
+      <a href="https://android-review.googlesource.com/#/q/I8259309307216bcdfa7485871ee80ed1fe71cb5e">I82593</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where dismissing the text selection context menu in
+      <code translate="no" dir="ltr">SelectionContainer</code>
+      or
+      <code translate="no" dir="ltr">BasicTextField</code>
+      could morph its items or disappear without fading. To revert to the previous behavior, set
+      <code translate="no" dir="ltr">ComposeFoundationFlags.isTextContextMenuToolbarDismissAnimationFixEnabled</code>
+      to
+      <code translate="no" dir="ltr">false</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ieea0cc4dae306031510fd071d67da24eaa69469c">Ieea0c</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">AndroidExternalSurfaceHostScope</code>
+      ,
+      <code translate="no" dir="ltr">ChildSurfaceHostScope</code>
+      , and
+      <code translate="no" dir="ltr">onChildSurfaceHost</code>
+      on
+      <code translate="no" dir="ltr">AndroidExternalSurface</code>
+      to embed
+      <code translate="no" dir="ltr">SurfaceControlViewHost.SurfacePackage</code>
+      content on Android 11 (API 30) and above. (
+      <a href="https://android-review.googlesource.com/#/q/Ib99a93ebdedf7bc04ad4f66cbb105050c35a287f">Ib99a9</a>
+      )
+    </li>
+    <li>
+      Removed
+      <code translate="no" dir="ltr">ComposeFoundationFlags</code>
+      .
+      <code translate="no" dir="ltr">isBasicTextFieldMinSizeOptimizationEnabled</code>
+      ,
+      <code translate="no" dir="ltr">ComposeFoundationFlags</code>
+      .
+      <code translate="no" dir="ltr">isBasicTextFieldHeightInLinesOptimizationEnabled</code>
+      , and
+      <code translate="no" dir="ltr">ComposeFoundationFlags</code>
+      .
+      <code translate="no" dir="ltr">isBasicTextFieldSizeOptimizationEnabled</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I43a83ebc6856ee5d5ec8e6c5eb4f00c8283199ff">I43a83</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">AndroidComposeFoundationFlags.isActionModeTextSelectionForwardingEnabled</code>
+      to control forwarding selected text to
+      <code translate="no" dir="ltr">ActionMode.setTextSelection</code>
+      and
+      <code translate="no" dir="ltr">ActionMode.clearTextSelection</code>
+      on Android 17 (API 37.2+) so the system floating toolbar can classify selected text directly. (
+      <a href="https://android-review.googlesource.com/#/q/I54aa3aa8d1ff907bb01fc525c1d0ed709e030299">I54aa3</a>
+      )
+    </li>
+    <li>
+      Made the unreleased
+      <code translate="no" dir="ltr">BasicText</code>
+      <code translate="no" dir="ltr">styleProvider</code>
+      overloads internal. (
+      <a href="https://android-review.googlesource.com/#/q/I5094b0cdf4c77e34eb629b6636455434e270537f">I5094b</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">Modifier.particles</code>
+      ,
+      <code translate="no" dir="ltr">Modifier.simulateParticles</code>
+      ,
+      <code translate="no" dir="ltr">drawParticles</code>
+      ,
+      <code translate="no" dir="ltr">ParticlesState</code>
+      ,
+      <code translate="no" dir="ltr">Particle</code>
+      ,
+      <code translate="no" dir="ltr">ParticleEmitter</code>
+      ,
+      <code translate="no" dir="ltr">ParticleSpawnScope</code>
+      , and
+      <code translate="no" dir="ltr">ParticleUpdateScope</code>
+      for animating and drawing 2D particle effects from a
+      <code translate="no" dir="ltr">TextureAtlas</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I6da819fa396d0a9e1f8919b6150ca17d5a7310da">I6da81</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/559951615">b/559951615</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ComposeUiFlags.isCancelPointerInputOnUnplacedEnabled</code>
+      (disabled by default) to cancel active pointer input gestures when a Composable is unplaced while remaining attached to the composition. (
+      <a href="https://android-review.googlesource.com/#/q/I00811f4d738fab4c74eb40cbfa5681fed90ac403">I00811</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ComposeFoundationFlags.isIndirectPointerRtlScrollDirectionFixEnabled</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ibec0744ce983658dc9e8c6f079da26ebe5780f4f">Ibec07</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed a security issue where password text fields (
+      <code translate="no" dir="ltr">BasicSecureTextField</code>
+      and text fields with password
+      <code translate="no" dir="ltr">VisualTransformation</code>
+      or password
+      <code translate="no" dir="ltr">KeyboardType</code>
+      ) could send text to
+      <code translate="no" dir="ltr">TextClassifier</code>
+      or
+      <code translate="no" dir="ltr">ACTION_PROCESS_TEXT</code>
+      apps. (
+      <a href="https://android-review.googlesource.com/#/q/If5300c25b8ee673fb8540d5007b34e89481e8d06">If5300</a>
+      )
+    </li>
+    <li>
+      Indirect pointer swipes no longer scroll in reverse in RTL layouts. (
+      <a href="https://android-review.googlesource.com/#/q/Ie2497a31b91c324202bd500fd15470365d2fdd6a">Ie2497</a>
+      )
+    </li>
+  </ul>

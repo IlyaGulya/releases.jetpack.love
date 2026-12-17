@@ -1,0 +1,73 @@
+libraryId: xr-compose
+groupId: androidx.xr
+version: 1.1.0-alpha01
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.1.0-alpha01" data-text="Version 1.1.0-alpha01" tabindex="-1">Version 1.1.0-alpha01</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.xr.compose:compose:1.1.0-alpha01</code>
+    and
+    <code translate="no" dir="ltr">androidx.xr.compose:compose-testing:1.1.0-alpha01</code>
+    are released. Version 1.1.0-alpha01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/cf06e612b15d86e7be32990aecfc6a110c6e6b1d..e9cae132ebd095906873a35d5e2220017c24316d/xr/compose">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added subspace modifier
+      <code translate="no" dir="ltr">spatialContinuityTarget</code>
+      and
+      <code translate="no" dir="ltr">SpatialContinuityCapturer</code>
+      , which allow a Subspace composable to serve as a reference location for launching subsequent activities. For example, in an app with dual
+      <code translate="no" dir="ltr">SpatialPanels</code>
+      , capturing placement continuity on the right panel ensures new activities (and the current activity upon reload) are centered around that panel’s coordinates. (
+      <a href="https://android-review.googlesource.com/#/q/I8f9cfce0f36d2c38b6ebefc7fa3e77afc6cafc19">I8f9cf</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed child entity reparenting and combined scale ordering on
+      <code translate="no" dir="ltr">CoreModelEntity</code>
+      when children or scale modifiers attach before
+      <code translate="no" dir="ltr">glTF</code>
+      loading finishes. (
+      <a href="https://android-review.googlesource.com/#/q/Ib06d143a30765dc8e23a2279540586e4ef09814f">Ib06d1</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">compileSdk</code>
+      for Compose UI and the Compose libraries that build against it (Animation, Foundation, Material 3, UI Test, UI Tooling, UI
+      <code translate="no" dir="ltr">ViewBinding</code>
+      and Navigation3 UI) updated to 37.2. This will require transitively updating
+      <code translate="no" dir="ltr">compileSdk</code>
+      for all apps and libraries using them. (
+      <a href="https://android-review.googlesource.com/#/q/I2859d6c2a90dea97c73f0c19bb1558ee6d076166">I2859d</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">equals()</code>
+      type checks in
+      <code translate="no" dir="ltr">SubspaceOffset</code>
+      and
+      <code translate="no" dir="ltr">SubspacePadding</code>
+      elements to prevent unnecessary modifier updates on every recomposition (
+      <a href="https://android-review.googlesource.com/q/I71c5c723951c5e1c3fb15eaaf071a335006e045c">I71c5c723951c5e1c3fb15eaaf071a335006e045c</a>
+      ).
+    </li>
+    <li>
+      Fixed inverted
+      <code translate="no" dir="ltr">hitPosition</code>
+      equality check in
+      <code translate="no" dir="ltr">SpatialInputEvent.equals</code>
+      (
+      <a href="https://android-review.googlesource.com/q/I27efa5b2a57437627494d972f17d4feb4533c938">I27efa5b2a57437627494d972f17d4feb4533c938</a>
+      ).
+    </li>
+  </ul>
+  <h2 id="version_10_2" data-text="Version 1.0" tabindex="-1">Version 1.0</h2>

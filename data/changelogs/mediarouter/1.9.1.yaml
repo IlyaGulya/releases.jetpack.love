@@ -1,0 +1,46 @@
+libraryId: mediarouter
+groupId: androidx.mediarouter
+version: 1.9.1
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.9.1" data-text="Version 1.9.1" tabindex="-1">Version 1.9.1</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.mediarouter:mediarouter:1.9.1</code>
+    and
+    <code translate="no" dir="ltr">androidx.mediarouter:mediarouter-testing:1.9.1</code>
+    are released. Version 1.9.1 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/89cb022d69fdba98938d496c46c19b6c238df3b9..eb7374952b57950f300e46f9f9da58341b1fa867/mediarouter">these commits</a>
+    .
+  </p>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed a race condition where selecting a route via the system Output Switcher before it was present in the app's route list (such as when local network permission is not granted) could fail to select the route and complete playback transfer. (
+      <a href="https://android-review.googlesource.com/#/q/I0d8bd3906f1f27dec3308c518c982139b306590a">I0d8bd</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">BadParcelableException</code>
+      and
+      <code translate="no" dir="ltr">ClassCastException</code>
+      crashes when unparceling route descriptor bundles (
+      <code translate="no" dir="ltr">MediaRouteDescriptor</code>
+      and
+      <code translate="no" dir="ltr">MediaRouteProviderDescriptor</code>
+      ) containing unknown
+      <code translate="no" dir="ltr">Parcelable</code>
+      classes or unexpected types from external route providers. (
+      <a href="https://android-review.googlesource.com/#/q/I2a495153fc7e4b5860883eb69d31e601394078f2">I2a495</a>
+      )
+    </li>
+    <li>
+      Fixed a regression in
+      <code translate="no" dir="ltr">MediaRouteChooserDialog</code>
+      where route items could not be activated using screen readers (such as TalkBack) or keyboard navigation. (
+      <a href="https://android-review.googlesource.com/#/q/Icae96139d848559842738a2e030f7e197d6b2b32">Icae96</a>
+      )
+    </li>
+  </ul>

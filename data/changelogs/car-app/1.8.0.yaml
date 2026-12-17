@@ -1,0 +1,154 @@
+libraryId: car-app
+groupId: androidx.car
+version: 1.8.0
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.8.0" data-text="Version 1.8.0" tabindex="-1">Version 1.8.0</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.car.app:app-*:1.8.0</code>
+    is released. Version 1.8.0 brings
+    <strong>Car API level 8</strong>
+    to stable across both
+    <strong>Android Auto</strong>
+    and
+    <strong>Android Automotive OS (AAOS)</strong>
+    , and contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/dd0029781d89efa8a4e0cde206734e5ebef5f6ec..7d82e4ccb9b9220c6ef9c7a17e078385539dd559/car/app">these commits</a>
+    .
+  </p>
+  <p><strong>Important changes since 1.7.0:</strong></p>
+  <ul>
+    <li>
+      <strong>Android Auto &amp; Android Automotive OS availability:</strong>
+      All Car API level 8 capabilities in 1.8.0 are now available on both Android Auto and Android Automotive OS.
+    </li>
+    <li>
+      <strong>Templated Media Apps &amp; Playback Experience:</strong>
+      <ul>
+        <li>
+          Build templated media apps as an alternative to
+          <code translate="no" dir="ltr">MediaBrowse</code>
+          -based apps using
+          <code translate="no" dir="ltr">CATEGORY_MEDIA_APP</code>
+          ,
+          <code translate="no" dir="ltr">CarAppPermission.MEDIA_TEMPLATES</code>
+          , and
+          <code translate="no" dir="ltr">FEATURE_CAR_APP_LIBRARY_MEDIA</code>
+          .
+        </li>
+        <li>
+          Customize the in-car media playback experience with
+          <code translate="no" dir="ltr">MediaPlaybackTemplate</code>
+          and
+          <code translate="no" dir="ltr">MediaPlaybackManager</code>
+          (
+          <code translate="no" dir="ltr">CarContext.MEDIA_PLAYBACK_SERVICE</code>
+          ).
+        </li>
+        <li>
+          Display live playback-state indicators with
+          <code translate="no" dir="ltr">Action.MEDIA_PLAYBACK</code>
+          and
+          <code translate="no" dir="ltr">CarIcon.MEDIA_PLAYBACK</code>
+          , and launch the playback screen with
+          <code translate="no" dir="ltr">ACTION_MEDIA_SHOW_PLAYBACK_VIEW</code>
+          .
+        </li>
+      </ul>
+    </li>
+    <li>
+      <strong>
+        Sectioned Item Template (
+        <code translate="no" dir="ltr">SectionedItemTemplate</code>
+        ):
+      </strong>
+      <ul>
+        <li>
+          Combine list (
+          <code translate="no" dir="ltr">RowSection</code>
+          ) and grid (
+          <code translate="no" dir="ltr">GridSection</code>
+          ) subsections in a single screen, including inside
+          <code translate="no" dir="ltr">TabTemplate</code>
+          .
+        </li>
+        <li>
+          Control scroll position persistence across template refreshes and back navigation (
+          <code translate="no" dir="ltr">scrollStatePersistenceStrategy</code>
+          ), track visible items with
+          <code translate="no" dir="ltr">OnItemVisibilityChangeListener</code>
+          , and customize list accelerators with
+          <code translate="no" dir="ltr">alphabeticalIndexingStrategy</code>
+          and per-item
+          <code translate="no" dir="ltr">setIndexable()</code>
+          .
+        </li>
+      </ul>
+    </li>
+    <li>
+      <strong>Row &amp; Grid Enhancements:</strong>
+      <ul>
+        <li>
+          Configure grid item sizing (
+          <code translate="no" dir="ltr">ITEM_SIZE_SMALL</code>
+          ,
+          <code translate="no" dir="ltr">ITEM_SIZE_MEDIUM</code>
+          ,
+          <code translate="no" dir="ltr">ITEM_SIZE_LARGE</code>
+          , and
+          <code translate="no" dir="ltr">ITEM_SIZE_EXTRA_LARGE</code>
+          in
+          <code translate="no" dir="ltr">GridSection</code>
+          ), circular item images (
+          <code translate="no" dir="ltr">ITEM_IMAGE_SHAPE_CIRCLE</code>
+          ), and
+          <code translate="no" dir="ltr">Badge</code>
+          overlays on
+          <code translate="no" dir="ltr">GridItem</code>
+          images.
+        </li>
+        <li>
+          Add end images to rows with
+          <code translate="no" dir="ltr">Row.Builder.setEndImage()</code>
+          and use new
+          <code translate="no" dir="ltr">IMAGE_TYPE_EXTRA_SMALL</code>
+          and
+          <code translate="no" dir="ltr">IMAGE_TYPE_MEDIUM</code>
+          row image types.
+        </li>
+      </ul>
+    </li>
+    <li>
+      <strong>Additional API &amp; Platform Updates:</strong>
+      <ul>
+        <li>
+          Added
+          <code translate="no" dir="ltr">Mileage.getOdometerKilometers()</code>
+          (deprecating
+          <code translate="no" dir="ltr">getOdometerMeters()</code>
+          ),
+          <code translate="no" dir="ltr">CarAppExtender.addAction(Action)</code>
+          ,
+          <code translate="no" dir="ltr">ItemList.toBuilder()</code>
+          ,
+          <code translate="no" dir="ltr">ListTemplate.toBuilder()</code>
+          , and stabilized
+          <code translate="no" dir="ltr">CarClimate</code>
+          /
+          <code translate="no" dir="ltr">CarZone</code>
+          hardware APIs.
+        </li>
+        <li>
+          Raised the default
+          <code translate="no" dir="ltr">minSdk</code>
+          from API 21 to API 23.
+        </li>
+      </ul>
+    </li>
+    <li>
+      <strong>Security Fix:</strong>
+      This is the first stable release that includes the security fix introduced in 1.8.0-rc01. If you are using an earlier version, please update to this version.
+    </li>
+  </ul>

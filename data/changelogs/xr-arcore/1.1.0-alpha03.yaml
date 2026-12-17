@@ -1,0 +1,113 @@
+libraryId: xr-arcore
+groupId: androidx.xr
+version: 1.1.0-alpha03
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.1.0-alpha03" data-text="Version 1.1.0-alpha03" tabindex="-1">Version 1.1.0-alpha03</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.xr.arcore:arcore-*:1.1.0-alpha03</code>
+    is released. Version 1.1.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/dcd36387a217dbc6835a89e5ffbc212bacf5dcdb..36ecae9d1759cac115438d247a997a0cf4f6aa8d/xr/arcore">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>
+      Introduced the
+      <code translate="no" dir="ltr">DepthPoint</code>
+      internal runtime interface to represent surface points estimated from depth data during
+      <code translate="no" dir="ltr">hitTest</code>
+      . (
+      <a href="https://android-review.googlesource.com/q/Idc587288c4b08e3ddae8bbc2fd3eaa709f5d1585">Idc5872</a>
+      )
+    </li>
+  </ul>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      <p>
+        Add
+        <code translate="no" dir="ltr">SpatialAnnotationQuadAlignment.SURFACE</code>
+        , which aligns the annotation quad to the surface of a planar tracked object. (
+        <a href="https://android-review.googlesource.com/#/q/I1c9e9fdb8f4d614ccb63bf2fe102db7c89020c10">I1c9e9</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Make
+        <code translate="no" dir="ltr">SpatialAnnotationTrackingOptions.Builder</code>
+        constructor accept
+        <code translate="no" dir="ltr">SpatialAnnotationQuadAlignment</code>
+        as a required parameter. Default is no longer SCREEN. (
+        <a href="https://android-review.googlesource.com/#/q/I588f547ce2dc3a9bc74a8dd2890065e598025f4a">I588f5</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Deprecated experimental
+        <code translate="no" dir="ltr">Tilt</code>
+        ,
+        <code translate="no" dir="ltr">TiltGesture</code>
+        ,
+        <code translate="no" dir="ltr">TiltGesture.detect</code>
+        , and
+        <code translate="no" dir="ltr">TiltGesture.State</code>
+        ; observe
+        <code translate="no" dir="ltr">ArDevice.state</code>
+        to compute device orientation directly. (
+        <a href="https://android-review.googlesource.com/#/q/I4027bafdcf298b8acc2735be8d0c91f2c52f6c11">I4027b</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Added documentation parameters to
+        <code translate="no" dir="ltr">SpatialAnnotationTrackingOptions.Builder</code>
+        setters. (
+        <a href="https://android-review.googlesource.com/q/Idd2957b58a1b91a756dbcfd425c9731d2f6eb78b">Idd2957</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Added a sample for detecting head tilt to
+        <code translate="no" dir="ltr">ArDevice.getInstance</code>
+        to demonstrate deriving yaw-invariant head pitch angles. (
+        <a href="https://android-review.googlesource.com/q/I13499cfee9284838c7c75c3fa1dd7262ef05883e">I13499c</a>
+        )
+      </p>
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      <p>
+        <code translate="no" dir="ltr">hitTest</code>
+        now omits hits on trackables that aren't known to the session yet instead of throwing, and no longer throws
+        <code translate="no" dir="ltr">IllegalArgumentException</code>
+        when the hit trackable isn't
+        <code translate="no" dir="ltr">Anchorable</code>
+        . As documented,
+        <code translate="no" dir="ltr">HitResult.trackable</code>
+        can be any
+        <code translate="no" dir="ltr">Trackable</code>
+        . (
+        <a href="https://android-review.googlesource.com/#/q/Ib4fa6f6ab909eb114bf9bbdb9e7eeb6989f8ed59">Ib4fa6</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        <code translate="no" dir="ltr">SpatialAnnotation.startTracking</code>
+        now fails with
+        <code translate="no" dir="ltr">IllegalStateException</code>
+        instead of hanging when the session is destroyed. (
+        <a href="https://android-review.googlesource.com/#/q/Ibab5748c1e7c2e4615919b4af6979b3dbce20296">Ibab57</a>
+        )
+      </p>
+    </li>
+  </ul>

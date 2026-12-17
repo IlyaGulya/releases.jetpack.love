@@ -1,0 +1,145 @@
+libraryId: test-backup
+groupId: androidx.test
+version: 1.0.0-alpha07
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha07" data-text="Version 1.0.0-alpha07" tabindex="-1">Version 1.0.0-alpha07</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.test.backup:backup:1.0.0-alpha07</code>
+    and
+    <code translate="no" dir="ltr">androidx.test.backup:backup-host:1.0.0-alpha07</code>
+    are released. Version 1.0.0-alpha07 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/d41a274a0997f9c58c0a49be06e85e8e21e27be1..7ab99dc77acff2cca1a3f402761942f4ef02536e/test/backup">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>
+      Significantly improved
+      <code translate="no" dir="ltr">DEVICE_TO_DEVICE</code>
+      ,
+      <code translate="no" dir="ltr">CLOUD_ENCRYPTED</code>
+      , and
+      <code translate="no" dir="ltr">CLOUD_UNENCRYPTED</code>
+      backup and restore test speed—and added cancellation-safe cleanup—by updating
+      <code translate="no" dir="ltr">androidx.test.backup:backup-host</code>
+      dependencies (
+      <code translate="no" dir="ltr">backup-restore</code>
+      ,
+      <code translate="no" dir="ltr">adblib</code>
+      ,
+      <code translate="no" dir="ltr">adblib-tools</code>
+      , and
+      <code translate="no" dir="ltr">common</code>
+      ) to
+      <code translate="no" dir="ltr">32.6.0-alpha09</code>
+      /
+      <code translate="no" dir="ltr">9.6.0-alpha09</code>
+      , bringing faster device state reads, concurrent file transfers, and reduced
+      <code translate="no" dir="ltr">bmgr</code>
+      wait times. (
+      <a href="https://android-review.googlesource.com/#/q/I2d5f93b26ca7884a9490023767867122deea58ed">I2d5f9</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ActivityLifecycleMonitor</code>
+      support in
+      <code translate="no" dir="ltr">BackupRestoreTestRunner</code>
+      so custom
+      <code translate="no" dir="ltr">BackupDeviceAction</code>
+      implementations can use
+      <code translate="no" dir="ltr">ActivityScenario</code>
+      and Espresso, and listed available
+      <code translate="no" dir="ltr">BackupDeviceAction</code>
+      classes when a requested action class cannot be loaded. (
+      <a href="https://android-review.googlesource.com/#/q/Id9aa8c926d32dac098a5a8cf400ba753b58c611e">Id9aa8</a>
+      )
+    </li>
+    <li>
+      Added device stack traces to
+      <code translate="no" dir="ltr">runBackupRestoreFlow</code>
+      failures, added restore credential byte counts and failure diagnostics to test reports, and omitted verbose
+      <code translate="no" dir="ltr">dumpsys package</code>
+      output from host debug logs. (
+      <a href="https://android-review.googlesource.com/#/q/I08a609dc6ca21f82176085545b600430eb2a97c8">I08a60</a>
+      )
+    </li>
+    <li>
+      Added per-device preflight summaries and prerequisite warnings, warned when
+      <code translate="no" dir="ltr">launchApp</code>
+      stays behind the keyguard, and failed device setup early when the foreground user is not user 0 or user 0 is locked. (
+      <a href="https://android-review.googlesource.com/#/q/Ib6c189143f00b680c84dd13582ce9dc197af291f">Ib6c18</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed test isolation races by waiting for task teardown after clearing app data and verifying a per-call
+      <code translate="no" dir="ltr">runToken</code>
+      via
+      <code translate="no" dir="ltr">UiAutomation</code>
+      before running device actions (retrying once if instrumentation fails to attach). Update
+      <code translate="no" dir="ltr">androidx.test.backup:backup</code>
+      and
+      <code translate="no" dir="ltr">androidx.test.backup:backup-host</code>
+      together;
+      <code translate="no" dir="ltr">runToken</code>
+      is now a reserved action argument key, and device actions require exclusive
+      <code translate="no" dir="ltr">UiAutomation</code>
+      access. (
+      <a href="https://android-review.googlesource.com/#/q/Id13e9bb5081d381112c597d743ee1be4f06c53f2">Id13e9</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">IsolationPolicy.AUTOMATIC</code>
+      data clears to preserve granted runtime permissions and wait out the 10-second post-restore window on API levels 31–34 so restore credentials from earlier tests do not leak. (
+      <a href="https://android-review.googlesource.com/#/q/I941686d7975871e34aa6312606b53b4e4dec1077">I94168</a>
+      )
+    </li>
+    <li>
+      Updated device selection to respect test-runner device serials and
+      <code translate="no" dir="ltr">@Device(serial = ...)</code>
+      precedence without silently falling back to another device, reported unauthorized or offline devices with recovery hints, and serialized concurrent tests targeting the same device serial. (
+      <a href="https://android-review.googlesource.com/#/q/I354ae01e8c4223c93db47cc0f5872a327c75635b">I354ae</a>
+      )
+    </li>
+    <li>
+      Fixed restores to fail when Android skips the package across all transport modes or when
+      <code translate="no" dir="ltr">bmgr restore</code>
+      reports no
+      <code translate="no" dir="ltr">onUpdate</code>
+      in local restores, validated Google Play services restore support before seeding data, and used unique backup archive filenames. (
+      <a href="https://android-review.googlesource.com/#/q/Id76121d6c51625de6c5010129630a297ec967ecd">Id7612</a>
+      )
+    </li>
+    <li>
+      Improved
+      <code translate="no" dir="ltr">BackupTransportMode.LOCAL</code>
+      error messages when
+      <code translate="no" dir="ltr">bmgr</code>
+      rejects a package or reports that backup is not allowed, and added a diagnostic hint when Restore Credentials fail under
+      <code translate="no" dir="ltr">BackupTransportMode.LOCAL</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I9b8e40dd29fe77e9f9b64f09e0df1bb4fe7e3179">I9b8e4</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I28b8548639b2a13895310d066088d75acc83c927">I28b85</a>
+      )
+    </li>
+    <li>
+      Added timeouts for ADB shell commands, file transfers, and boot checks; stopped the app before clearing data; retried transient Google Play services permission denials; restored device backup settings after cancellation or local backup and restore; and cached instrumentation runner discovery. (
+      <a href="https://android-review.googlesource.com/#/q/I59f860ca13510ca918b6f316d2bb4888fa2de8a8">I59f86</a>
+      )
+    </li>
+    <li>
+      Restricted host backup archive files to owner-only (
+      <code translate="no" dir="ltr">0600</code>
+      ) permissions on POSIX filesystems. (
+      <a href="https://android-review.googlesource.com/#/q/Ia0599e7f931e0334f6831200bbb93ea8c4e79b62">Ia0599</a>
+      )
+    </li>
+  </ul>

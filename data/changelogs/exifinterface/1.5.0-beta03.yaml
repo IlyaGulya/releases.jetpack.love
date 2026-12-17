@@ -1,0 +1,74 @@
+libraryId: exifinterface
+groupId: androidx.exifinterface
+version: 1.5.0-beta03
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.5.0-beta03" data-text="Version 1.5.0-beta03" tabindex="-1">Version 1.5.0-beta03</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.exifinterface:exifinterface:1.5.0-beta03</code>
+    is released. Version 1.5.0-beta03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..a0415c0fd665990bb0dd4cbda69be3c6e6ae8357/exifinterface/exifinterface">these commits</a>
+    .
+  </p>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">TAG_SCENE_TYPE</code>
+      ,
+      <code translate="no" dir="ltr">TAG_FILE_SOURCE</code>
+      , and
+      <code translate="no" dir="ltr">TAG_COMPONENTS_CONFIGURATION</code>
+      to read and write their
+      <code translate="no" dir="ltr">UNDEFINED</code>
+      payloads as unsigned byte values (an integer
+      <code translate="no" dir="ltr">0..255</code>
+      , or 4 comma-separated unsigned integers for
+      <code translate="no" dir="ltr">TAG_COMPONENTS_CONFIGURATION</code>
+      ) instead of ASCII text. (
+      <a href="https://android-review.googlesource.com/#/q/I26f462d1b133fb3683cfddfe869b1de625b7593e">I26f46</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/455513752">b/455513752</a>
+      )
+    </li>
+    <li>
+      Read and write XMP data in WebP files using a standalone
+      <code translate="no" dir="ltr">'XMP '</code>
+      RIFF chunk. (
+      <a href="https://android-review.googlesource.com/#/q/I70c356d1224019d835986acefcc045e81a668e62">I70c35</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/580289629">b/580289629</a>
+      )
+    </li>
+    <li>
+      Setting
+      <code translate="no" dir="ltr">TAG_XMP</code>
+      to
+      <code translate="no" dir="ltr">null</code>
+      via
+      <code translate="no" dir="ltr">setAttribute</code>
+      now removes XMP from both Exif (tag 700) and any separate XMP segment or chunk. (
+      <a href="https://android-review.googlesource.com/#/q/I4f1bdaf81d2a30b3056c329030fc680880bf7baf">I4f1bd</a>
+      )
+    </li>
+    <li>
+      Fixed a bug where
+      <code translate="no" dir="ltr">ExifInterface.saveAttributes()</code>
+      on a
+      <code translate="no" dir="ltr">FileDescriptor</code>
+      did not truncate trailing bytes when the saved file was smaller than the original. (
+      <a href="https://android-review.googlesource.com/#/q/Ia3cc08a3830257a30251239006d66fce8f477484">Ia3cc0</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">ExifInterface.saveAttributes()</code>
+      to propagate flush
+      <code translate="no" dir="ltr">IOException</code>
+      s on small (&lt; 8 KB) images and avoid overwriting the restored file with stale buffered bytes if saving fails. (
+      <a href="https://android-review.googlesource.com/#/q/Ie593290781d9b857e90f9491cfc49986856eba83">Ie5932</a>
+      )
+    </li>
+  </ul>

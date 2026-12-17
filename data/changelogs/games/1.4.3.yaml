@@ -401,6 +401,60 @@ changelogHtml: |
   </ul>
   <h2 id="games-frame-pacing_2" data-text="Games-Frame-Pacing" tabindex="-1">Games-Frame-Pacing</h2>
   <h3 id="version_23_4" data-text="Version 2.3" tabindex="-1">Version 2.3</h3>
+  <h4 id="games-frame-pacing-2.3.0-beta01" data-text="Version 2.3.0-beta01" tabindex="-1">Version 2.3.0-beta01</h4>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.games:games-frame-pacing:2.3.0-beta01</code>
+    is released. Version 2.3.0-beta01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/opt/gamesdk/+log/044fd03c4a7d3b75aeb6ca2bd7fb6155d2cdb787..26ccc16a1772991cce592a1b7c854713e832291b/games-frame-pacing">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>Improved Adaptive Refresh Rate (ARR) and LTPO display pacing, including ARR refresh-rate discovery (API 31+/36+), stall-free refresh-rate switching, and stabilized rate voting.</li>
+    <li>
+      Added support for initializing Swappy with any
+      <code translate="no" dir="ltr">android.content.Context</code>
+      (such as a
+      <code translate="no" dir="ltr">Service</code>
+      ,
+      <code translate="no" dir="ltr">Application</code>
+      , or
+      <code translate="no" dir="ltr">Presentation</code>
+      ) instead of requiring an
+      <code translate="no" dir="ltr">Activity</code>
+      .
+    </li>
+    <li>Added Perfetto trace scopes and counters for Swappy frame pacing.</li>
+    <li>
+      Added 16 KB page size support (also in
+      <code translate="no" dir="ltr">2.1.3</code>
+      ) and updated the build to NDK r27.
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>Disabled platform Choreographer render-ahead on Swappy-managed windows where supported to avoid VSYNC timing conflicts.</li>
+    <li>Fixed Vulkan crashes and validation errors, including ARM Mali sync command buffer crashes, semaphore reuse on &gt;2-image swapchains, and multi-wait-semaphore presents.</li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">SwappyGL</code>
+      re-initialization crashes,
+      <code translate="no" dir="ltr">ANativeWindow</code>
+      and JNI local reference leaks,
+      <code translate="no" dir="ltr">getSupportedRefreshPeriodsNS</code>
+      bounds checks, and thread-safety data races.
+    </li>
+    <li>
+      Fixed auto-mode pacing,
+      <code translate="no" dir="ltr">resetFramePacing</code>
+      ,
+      <code translate="no" dir="ltr">setMaxAutoSwapIntervalNS</code>
+      , and
+      <code translate="no" dir="ltr">swapIntervalChanged</code>
+      behavior across refresh-rate switches, pauses, and window rebinds.
+    </li>
+  </ul>
   <h4 id="games-frame-pacing-2.3.0-alpha01" data-text="Version 2.3.0-alpha01" tabindex="-1">Version 2.3.0-alpha01</h4>
   <p>March 26, 2025</p>
   <p>

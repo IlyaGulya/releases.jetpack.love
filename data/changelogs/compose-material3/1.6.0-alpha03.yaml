@@ -1,0 +1,118 @@
+libraryId: compose-material3
+groupId: androidx.compose
+version: 1.6.0-alpha03
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.6.0-alpha03" data-text="Version 1.6.0-alpha03" tabindex="-1">Version 1.6.0-alpha03</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.material3:material3-*:1.6.0-alpha03</code>
+    is released. Version 1.6.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..910a247cb19e311e703df25f14b96d04217755a6/compose/material3">these commits</a>
+    .
+  </p>
+  <p><strong>Behavior Change</strong></p>
+  <p>
+    <code translate="no" dir="ltr">Typography()</code>
+    and
+    <code translate="no" dir="ltr">Typography</code>
+    constructor calls that pass only baseline styles now use the Material emphasized type scale for the
+    <code translate="no" dir="ltr">*Emphasized</code>
+    styles, instead of copying the corresponding baseline style. This affects the default
+    <code translate="no" dir="ltr">MaterialTheme</code>
+    typography and components that use emphasized styles, such as the scroll field in
+    <code translate="no" dir="ltr">TimePicker</code>
+    . To customize
+    <code translate="no" dir="ltr">*Emphasized</code>
+    styles, pass them explicitly; to apply a custom font family to all baseline and emphasized styles, use
+    <code translate="no" dir="ltr">Typography(fontFamily = ...)</code>
+    . (
+    <a href="https://android-review.googlesource.com/#/q/Ic828f3ad311cef9e3f5fb03c3341ee8d11b24f2a">Ic828f</a>
+    )
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Promoted
+      <code translate="no" dir="ltr">Modifier.carouselParallaxScrollEffect</code>
+      and
+      <code translate="no" dir="ltr">CarouselParallaxScrollEffectLayoutInfoProvider</code>
+      to stable. (
+      <a href="https://android-review.googlesource.com/#/q/Icd1162bfb1667f899a6afc57a8ca74fbe1af2e17">Icd116</a>
+      )
+    </li>
+    <li>
+      <p>
+        Added a
+        <code translate="no" dir="ltr">flingBehavior</code>
+        parameter to
+        <code translate="no" dir="ltr">ScrollField</code>
+        and
+        <code translate="no" dir="ltr">ScrollFieldDefaults.flingBehavior</code>
+        to allow customizing fling and snapping behavior. (
+        <a href="https://android-review.googlesource.com/#/q/I2fc70bda13cd4dfdec0917f3ae9d77e2b325419e">I2fc70</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Add an
+        <code translate="no" dir="ltr">OvershootScrollFieldSample</code>
+        to
+        <code translate="no" dir="ltr">ScrollField</code>
+        and provide an override for developer specification of a
+        <code translate="no" dir="ltr">selectionAnimationSpec</code>
+        .
+        <code translate="no" dir="ltr">ScrollFieldDefaults.Item</code>
+        now accepts modifier as an optional parameter; positional callers should switch to named arguments. (
+        <a href="https://android-review.googlesource.com/#/q/Ifbb4993320b3db0526d7fe3045cb003bcfb6870a">Ifbb49</a>
+        )
+      </p>
+    </li>
+    <li>
+      <p>
+        Revised
+        <code translate="no" dir="ltr">CarouselParallaxScrollEffect</code>
+        API by removing
+        <code translate="no" dir="ltr">CarouselParallaxScrollEffectItemInfo</code>
+        ,
+        <code translate="no" dir="ltr">calculateItemInfo</code>
+        , and
+        <code translate="no" dir="ltr">orientation</code>
+        , and renaming
+        <code translate="no" dir="ltr">CarouselParallaxScrollEffectState</code>
+        to
+        <code translate="no" dir="ltr">CarouselParallaxScrollEffectLayoutInfoProvider</code>
+        to provide viewport size and item offsets. (
+        <a href="https://android-review.googlesource.com/#/q/I5ac7dfbe810f8a09599e15d2a08b2cf62d671e54">I5ac7d</a>
+        )
+      </p>
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">WideNavigationRailItem</code>
+      label text style staying stale when collapsing from expanded state or updating theme typography. (
+      <a href="https://android-review.googlesource.com/#/q/I2dcfc730b836dfef39b2bde16e53e2fb96d7b964">I2dcfc</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">TimeInput</code>
+      moving focus to Minute when tapping or moving the cursor in a two-digit hour. (
+      <a href="https://android-review.googlesource.com/#/q/I331e79631a758e448fe840bd19ed6f98a902178b">I331e7</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">RangeSlider</code>
+      thumbs being focused twice by
+      <code translate="no" dir="ltr">TalkBack</code>
+      , where the second focus (Range start or Range end) could not be adjusted. (
+      <a href="https://android-review.googlesource.com/#/q/Iadf59214571f77faf4994cc3bb28aa48fe9fe9f4">Iadf59</a>
+      )
+    </li>
+  </ul>
