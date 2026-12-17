@@ -195,6 +195,55 @@ changelogHtml: |
   </ul>
   <h2 id="core-pip_2" data-text="Core-pip" tabindex="-1">Core-pip</h2>
   <h3 id="version_10_23" data-text="Version 1.0" tabindex="-1">Version 1.0</h3>
+  <h4 id="core-pip-1.0.0-beta01" data-text="Version 1.0.0-beta01" tabindex="-1">Version 1.0.0-beta01</h4>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.core:core-pip:1.0.0-beta01</code>
+    is released. This is the first beta release of
+    <code translate="no" dir="ltr">core-pip</code>
+    , featuring a stabilized API surface for Picture-in-Picture (
+    <code translate="no" dir="ltr">PiP</code>
+    ) support. Version 1.0.0-beta01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/f3ed195f0c9ef9eafe437351d974c9ec49ecc2ea..51353c915a917f5671d32d3d29dbfa7a078827ed/core/core-pip">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      <code translate="no" dir="ltr">ContentPipCallback</code>
+      methods are renamed to
+      <code translate="no" dir="ltr">onInit</code>
+      ,
+      <code translate="no" dir="ltr">onPrepare</code>
+      ,
+      <code translate="no" dir="ltr">onAttach</code>
+      and
+      <code translate="no" dir="ltr">onFinish</code>
+      ;
+      <code translate="no" dir="ltr">onFinish</code>
+      now takes a
+      <code translate="no" dir="ltr">FinishReason</code>
+      . Added
+      <code translate="no" dir="ltr">onError(Throwable)</code>
+      , which is called instead of
+      <code translate="no" dir="ltr">onFinish</code>
+      when entering picture-in-picture fails. (
+      <a href="https://android-review.googlesource.com/#/q/I14b44a9ff32ed68c5d10d4ef76566731cf7d2751">I14b44</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Hardening the
+      <code translate="no" dir="ltr">ContentPipExt</code>
+      fallback
+      <code translate="no" dir="ltr">PiP</code>
+      solution. (
+      <a href="https://android-review.googlesource.com/#/q/Id276b244541f2b43ebfcbd1a7223466c497aef5c">Id276b</a>
+      )
+    </li>
+  </ul>
   <h4 id="core-pip-1.0.0-alpha04" data-text="Version 1.0.0-alpha04" tabindex="-1">Version 1.0.0-alpha04</h4>
   <p>August 26, 2026</p>
   <p>

@@ -1,0 +1,88 @@
+libraryId: window
+groupId: androidx.window
+version: 1.6.0-alpha06
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.6.0-alpha06" data-text="Version 1.6.0-alpha06" tabindex="-1">Version 1.6.0-alpha06</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.window:window-*:1.6.0-alpha06</code>
+    is released. Version 1.6.0-alpha06 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/14c2f2ed81d0f61a3227641684cd875e95dd6529..f4067c941bb455becd802e233959da49a90d5218/window">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">WindowAreaControllerRule</code>
+      and a capabilities parameter on
+      <code translate="no" dir="ltr">WindowArea</code>
+      (
+      <code translate="no" dir="ltr">TestWindowArea.createTestWindowArea</code>
+      in Java) in window-testing to support unit testing
+      <code translate="no" dir="ltr">WindowAreaController</code>
+      interactions. (
+      <a href="https://android-review.googlesource.com/#/q/I873e2dacd51da87b8fd41e9ffeec0cd73261150c">I873e2</a>
+      )
+    </li>
+    <li>
+      Removed the
+      <code translate="no" dir="ltr">watchosArm32</code>
+      target, which Kotlin 2.5 no longer supports. (
+      <a href="https://android-review.googlesource.com/#/q/Ic048d3ac5dc60b7e62f0d1d7f683431f67f6209f">Ic048d</a>
+      )
+    </li>
+    <li>
+      Removes the Experimental annotation from the
+      <code translate="no" dir="ltr">WindowAreaController#presentContentOnWindowArea</code>
+      and related APIs. Also removes the
+      <code translate="no" dir="ltr">WindowAreaControllerCallbackAdapter</code>
+      as the java compatible API's are now in the base
+      <code translate="no" dir="ltr">WindowAreaController</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I080e34dd928df1c4353bd5ee1eceb31173b36bed">I080e3</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed an issue where a
+      <code translate="no" dir="ltr">RuntimeException</code>
+      during
+      <code translate="no" dir="ltr">WindowAreaController#transferToWindowArea</code>
+      could prevent the process from starting future rear display sessions. (
+      <a href="https://android-review.googlesource.com/#/q/I09856e95f3b1cd156efb2e655dc6f01bd4f9eaf3">I09856</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/592416244">b/592416244</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">compileSdk</code>
+      for Compose UI and the Compose libraries that build against it (Animation, Foundation, Material 3, UI Test, UI Tooling, UI
+      <code translate="no" dir="ltr">ViewBinding</code>
+      and Navigation3 UI) updated to 37.2. This will require transitively updating
+      <code translate="no" dir="ltr">compileSdk</code>
+      for all apps and libraries using them. (
+      <a href="https://android-review.googlesource.com/#/q/I2859d6c2a90dea97c73f0c19bb1558ee6d076166">I2859d</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">androidx.lifecycle:lifecycle-runtime</code>
+      dependency was updated to 2.10.0. This version is required for bundled lifecycle runtime lint checks to run with AGP version 9.5.0-alpha04 or later. (
+      <a href="https://android-review.googlesource.com/#/q/I99bfdb355ffd7f1083dbdac4167b1f5577740116">I99bfd</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/556807521">b/556807521</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">compileSdk</code>
+      for Compose libraries updated to 37.1. This will require transitively updating
+      <code translate="no" dir="ltr">compileSdk</code>
+      for all apps and libraries using Compose. (
+      <a href="https://android-review.googlesource.com/#/q/I05b0f9385d2b99ddcc4041b2ce2d96aea3bd391e">I05b0f</a>
+      )
+    </li>
+  </ul>

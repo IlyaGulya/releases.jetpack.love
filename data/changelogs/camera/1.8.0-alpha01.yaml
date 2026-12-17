@@ -1,0 +1,767 @@
+libraryId: camera
+groupId: androidx.camera
+version: 1.8.0-alpha01
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.8.0-alpha01" data-text="Version 1.8.0-alpha01" tabindex="-1">Version 1.8.0-alpha01</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.camera:camera-*:1.8.0-alpha01</code>
+    is released. Version 1.8.0-alpha01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/f10325d8016188131590e7b71ef776064836791f..b797707da60acae749a6a5e5ea7f8eba3d5eb33f/camera">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">CameraSelector.DEFAULT_ANY_CAMERA</code>
+      to select any available camera when a specific lens facing is not required. (
+      <a href="https://android-review.googlesource.com/#/q/I1c233d6366ad7db552921fabaf577b8b9e0215b7">I1c233</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ImageCapture.Builder#setUltraHighResolutionSensorEnabled(boolean)</code>
+      ,
+      <code translate="no" dir="ltr">ImageCapture#isUltraHighResolutionSensorEnabled()</code>
+      ,
+      <code translate="no" dir="ltr">ImageCaptureScope#isUltraHighResolutionSensorEnabled</code>
+      , and
+      <code translate="no" dir="ltr">ImageCaptureCapabilities#isUltraHighResolutionSensorSupported()</code>
+      to support capturing images with ultra-high-resolution camera sensors. (
+      <a href="https://android-review.googlesource.com/#/q/I1cadbbdc0242b00707eafc919239ac7561d45913">I1cadb</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/552272298">b/552272298</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">LowLightBoostEffect</code>
+      and
+      <code translate="no" dir="ltr">LowLightBoostException</code>
+      in
+      <code translate="no" dir="ltr">camera-effects-play-services</code>
+      to support Google Play Services-based Low Light Boost on
+      <code translate="no" dir="ltr">Preview</code>
+      and
+      <code translate="no" dir="ltr">VideoCapture</code>
+      , and on
+      <code translate="no" dir="ltr">ImageCapture</code>
+      when it is bound with
+      <code translate="no" dir="ltr">Preview</code>
+      or
+      <code translate="no" dir="ltr">VideoCapture</code>
+      . Apps can read or toggle
+      <code translate="no" dir="ltr">isLowLightBoostEnabled</code>
+      , read
+      <code translate="no" dir="ltr">status</code>
+      and
+      <code translate="no" dir="ltr">error</code>
+      (
+      <code translate="no" dir="ltr">LowLightBoostException</code>
+      with
+      <code translate="no" dir="ltr">ERROR_*</code>
+      error codes), and observe changes with
+      <code translate="no" dir="ltr">LowLightBoostEffect.Listener</code>
+      or the suspending
+      <code translate="no" dir="ltr">observe</code>
+      function. (
+      <a href="https://android-review.googlesource.com/#/q/I7c737cecbe28b9e5d5e7b99420275d9810456c1d">I7c737</a>
+      )
+    </li>
+    <li>
+      Add
+      <code translate="no" dir="ltr">Recorder.Builder.setTargetAudioSampleRate()</code>
+      and
+      <code translate="no" dir="ltr">Recorder.getTargetAudioSampleRate()</code>
+      to set the intended audio sample rate of a recording. If the rate is not supported by the device or the audio codec, a supported sample rate is used instead. (
+      <a href="https://android-review.googlesource.com/#/q/Ic303b181aa94082866c272b94caa16f0df8a1db2">Ic303b</a>
+      )
+    </li>
+    <li>
+      Added experimental
+      <code translate="no" dir="ltr">Recorder.Builder.setAudioProcessors</code>
+      to process or inspect raw PCM audio before encoding via
+      <code translate="no" dir="ltr">AudioProcessor</code>
+      and
+      <code translate="no" dir="ltr">PassthroughAudioProcessor</code>
+      . Requires opt-in to
+      <code translate="no" dir="ltr">@ExperimentalAudioApi</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I14d8eb7e4f7ba1fd4470bd4d8ba065a503bbc7a8">I14d8e</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">CameraXConfig.Builder.setRepeatingStreamForced</code>
+      and
+      <code translate="no" dir="ltr">CameraXConfig.isRepeatingStreamForced</code>
+      to allow configuring whether
+      <code translate="no" dir="ltr">CameraX</code>
+      adds an internal repeating stream when no repeating use case is bound. (
+      <a href="https://android-review.googlesource.com/#/q/Ifd354a986f39051f9966f2128f1ce54dc63b084a">Ifd354</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ZoomState.getActiveIntrinsicZoomRatio</code>
+      to query the intrinsic zoom ratio of the currently active physical lens on logical multi-camera devices. (
+      <a href="https://android-review.googlesource.com/#/q/Ie81db395ea06149e7a4e515b1ce1bf089a5e9e88">Ie81db</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      <code translate="no" dir="ltr">CameraController</code>
+      now automatically falls back from back camera to front camera or the first available camera when the selected camera is unavailable (unless a
+      <code translate="no" dir="ltr">SessionConfig</code>
+      is set), and avoids crashing on devices with no cameras. (
+      <a href="https://android-review.googlesource.com/#/q/I8bc4bcba177a8e531c5111559f9f7cc4473cc5d2">I8bc4b</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where taking a photo with flash could use outdated flash settings and fail or time out on some devices, including when using torch-as-flash, screen flash, or capturing with flash while Low Light Boost is enabled. (
+      <a href="https://android-review.googlesource.com/#/q/I52480fb1af6110120e64b8c6d69a744f1d0ff3cb">I52480</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where an effect targeting only
+      <code translate="no" dir="ltr">Preview</code>
+      was also applied to the recorded video when
+      <code translate="no" dir="ltr">Preview</code>
+      and
+      <code translate="no" dir="ltr">VideoCapture</code>
+      shared a stream. (
+      <a href="https://android-review.googlesource.com/#/q/I890aa6d44baedb41f66a2b9ddc062997f7dbae65">I890aa</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">CameraInfo.isSessionConfigSupported()</code>
+      and
+      <code translate="no" dir="ltr">CameraInfo.getSupportedFrameRateRanges(SessionConfig)</code>
+      ignoring extension modes (e.g.
+      <code translate="no" dir="ltr">ExtensionSessionConfig</code>
+      ), fixed these queries resetting the extension state of an already-bound camera, and fixed off-main-thread queries crashing when an extension requires a placeholder
+      <code translate="no" dir="ltr">Preview</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I3e5636ecfe1304d51c30c98f50f3939a68ee5ebb">I3e563</a>
+      )
+    </li>
+    <li>
+      Fixed the audio in videos recorded with the platform AAC encoder playing about 43 ms behind the video. (
+      <a href="https://android-review.googlesource.com/#/q/Ica34535352620fc04ef764aecb55345b3496517b">Ica345</a>
+      )
+    </li>
+    <li>
+      Fixed preview and recording failures of HDR
+      <code translate="no" dir="ltr">VideoCapture</code>
+      on Samsung devices when no
+      <code translate="no" dir="ltr">Preview</code>
+      is streaming. (
+      <a href="https://android-review.googlesource.com/#/q/I56bf1c2ff6cd0889046bc2949b5abde009602b6e">I56bf1</a>
+      )
+    </li>
+    <li>
+      On Samsung devices, a
+      <code translate="no" dir="ltr">Preview</code>
+      without resolution settings now prefers 16:9 resolutions when bound with an HDR
+      <code translate="no" dir="ltr">VideoCapture</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ib3331a6f772fe5ba669fd6e8d7eba35a9f539cd1">Ib3331</a>
+      )
+    </li>
+    <li>
+      Fixed preview and recording failures of HDR
+      <code translate="no" dir="ltr">VideoCapture</code>
+      on more Samsung devices, when no
+      <code translate="no" dir="ltr">Preview</code>
+      with the same aspect ratio is bound. (
+      <a href="https://android-review.googlesource.com/#/q/I5f0142d579f2c2992fbd8f71a6a89e3ad724a1c2">I5f014</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">Recorder.getSupportedVideoMimeTypes()</code>
+      now also reports
+      <code translate="no" dir="ltr">MediaFormat.MIMETYPE_VIDEO_AVC</code>
+      when the device only has a software AVC encoder, so
+      <code translate="no" dir="ltr">Recorder.Builder.setVideoMimeType()</code>
+      with AVC no longer fails on such devices. (
+      <a href="https://android-review.googlesource.com/#/q/Id85c618d9d1f2e448038480a938bea9f7a36ef87">Id85c6</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">VideoCapture</code>
+      now resolves a dynamic range that is not fully specified, such as
+      <code translate="no" dir="ltr">DynamicRange.HDR_UNSPECIFIED_10_BIT</code>
+      , only to a dynamic range supported by its
+      <code translate="no" dir="ltr">VideoOutput</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Idd23736797ed9c2c910154d4613d4ec3747cf6f7">Idd237</a>
+      )
+    </li>
+    <li>
+      Disabled zero-shutter lag on Xiaomi Redmi Note 12 4G NFC (
+      <code translate="no" dir="ltr">topaz</code>
+      ) devices to avoid potential swapped U/V chroma colors in
+      <code translate="no" dir="ltr">ImageAnalysis</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ie3607d2dbf4619ae8b34a003b464fc58b14cf304">Ie3607</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">ImageCapture</code>
+      Ultra HDR (
+      <code translate="no" dir="ltr">JPEG_R</code>
+      ) images saved to a
+      <code translate="no" dir="ltr">File</code>
+      ,
+      <code translate="no" dir="ltr">Uri</code>
+      , or
+      <code translate="no" dir="ltr">OutputStream</code>
+      could lose their gainmap or have an outdated primary image size in MPF metadata. (
+      <a href="https://android-review.googlesource.com/#/q/I9fb2e0c8379baa72c1d6d1587b4905db804b7066">I9fb2e</a>
+      )
+    </li>
+    <li>
+      Fixed swapped U/V chroma colors in
+      <code translate="no" dir="ltr">ImageAnalysis</code>
+      when bound with zero-shutter lag
+      <code translate="no" dir="ltr">ImageCapture</code>
+      on Xiaomi Redmi Note 12 (
+      <code translate="no" dir="ltr">tapas</code>
+      ) devices by disabling zero-shutter lag. (
+      <a href="https://android-review.googlesource.com/#/q/I8a923558bf526457f8e5b21b23c32ec4470db6f3">I8a923</a>
+      )
+    </li>
+    <li>
+      When the video MIME type set via
+      <code translate="no" dir="ltr">Recorder.Builder.setVideoMimeType()</code>
+      has no matching device encoder profile, the default video bitrate is now estimated from the device-tuned bitrate of another codec at the same quality instead of a generic baseline. (
+      <a href="https://android-review.googlesource.com/#/q/I86598521637882d9c56d2b58c524a56b7b6059d4">I86598</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where 60 FPS VideoCapture sessions without Preview could clamp frame delivery to 30 FPS on some devices. (
+      <a href="https://android-review.googlesource.com/#/q/I02615c7ed9b704cfaeab6a6570650a4c2a5e6bb7">I02615</a>
+      )
+    </li>
+    <li>
+      Fixed an
+      <code translate="no" dir="ltr">UnsatisfiedLinkError</code>
+      crash in
+      <code translate="no" dir="ltr">ImageProcessingUtil</code>
+      on devices that ship a conflicting
+      <code translate="no" dir="ltr">/system</code>
+      <code translate="no" dir="ltr">libimage_processing_util_jni.so</code>
+      library by renaming the bundled native library to
+      <code translate="no" dir="ltr">libcamerax_image_processing_util_jni.so</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I57cd88e5882835becd430805f5f4e12af1129ade">I57cd8</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/333473705">b/333473705</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">Recorder.getSupportedVideoMimeTypes()</code>
+      now only returns video MIME types backed by a hardware encoder. Setting a MIME type that only has software encoders via
+      <code translate="no" dir="ltr">Recorder.Builder.setVideoMimeType()</code>
+      now causes binding to fail with an
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I96ef1197a802c7375b575a27823d3f39c7dc8cd9">I96ef1</a>
+      )
+    </li>
+    <li>
+      Fixed an initialization crash on Android 9 (API 28) devices when Do Not Disturb mode is enabled, properly surfacing
+      <code translate="no" dir="ltr">CameraUnavailableException</code>
+      with
+      <code translate="no" dir="ltr">CAMERA_UNAVAILABLE_DO_NOT_DISTURB</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Iea0b1dd0359fdb7536acb802cc19055932af3a6d">Iea0b1</a>
+      )
+    </li>
+    <li>
+      Fixed audio-video timestamp drift when pausing and resuming a video recording on Pixel 10 series devices. (
+      <a href="https://android-review.googlesource.com/#/q/Ided1255a224a8fea1e54fb6806c46e2cdf3607e0">Ided12</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">Recorder.getVideoCapabilities()</code>
+      with
+      <code translate="no" dir="ltr">VIDEO_CAPABILITIES_SOURCE_CODEC_CAPABILITIES</code>
+      now reports HDR10, HDR10+ and 10-bit Dolby Vision when they are supported by the camera and a hardware-accelerated video encoder. (
+      <a href="https://android-review.googlesource.com/#/q/Ib37460d8becc8fed1acbdbb7097866d1d2db1ccf">Ib3746</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">CameraControl.enableTorch()</code>
+      could hang indefinitely on devices whose camera HAL does not report the requested
+      <code translate="no" dir="ltr">FLASH_MODE</code>
+      in capture results. (
+      <a href="https://android-review.googlesource.com/#/q/I598cbd412990c6eaf4039eb33d686e6adc6dd3d6">I598cb</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">PreviewView.getBitmap()</code>
+      returning a blank bitmap when
+      <code translate="no" dir="ltr">PixelCopy</code>
+      takes longer than 100ms in
+      <code translate="no" dir="ltr">PERFORMANCE</code>
+      mode (e.g. with
+      <code translate="no" dir="ltr">CameraEffect</code>
+      or stream sharing on slower GPUs). (
+      <a href="https://android-review.googlesource.com/#/q/Iafd9836a2b22c030940120307a5acda8f8891bbe">Iafd98</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">CameraXViewfinder</code>
+      emitted
+      <code translate="no" dir="ltr">FocusState.FAILED</code>
+      when tap-to-focus was cancelled by composable disposal or disabling
+      <code translate="no" dir="ltr">isTapToFocusEnabled</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I870c4c93c20ec9d56fc7a55782b47885b9cae73c">I870c4</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where video recording could fail on devices whose CamcorderProfile advertises a QHD/2K/4KDCI/8KUHD/VGA resolution that the camera does not support. (
+      <a href="https://android-review.googlesource.com/#/q/Idac2d03a04bbdab56f34090ebff1700fb98369d0">Idac2d</a>
+      )
+    </li>
+    <li>
+      On OPPO Find N3 Flip (PHT110),
+      <code translate="no" dir="ltr">ProcessCameraProvider.getAvailableConcurrentCameraInfos()</code>
+      now returns an empty list because the device cannot stream front and back cameras simultaneously despite reporting
+      <code translate="no" dir="ltr">FEATURE_CAMERA_CONCURRENT</code>
+      . Apps should gate concurrent binding on
+      <code translate="no" dir="ltr">getAvailableConcurrentCameraInfos()</code>
+      , as
+      <code translate="no" dir="ltr">bindToLifecycle(List&lt;SingleCameraConfig&gt;)</code>
+      throws
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      for unsupported combinations. (
+      <a href="https://android-review.googlesource.com/#/q/Id35d3fe538e983f54cb76b704dfe40d37c8d7622">Id35d3</a>
+      )
+    </li>
+    <li>
+      VideoCapture now fails to bind with an IllegalArgumentException when the requested dynamic range is not supported by the VideoOutput, as reported by VideoCapabilities.getSupportedDynamicRanges(). This includes a Recorder video MIME type that can't encode the requested dynamic range, e.g. an HDR-only MIME type with the default SDR dynamic range. (
+      <a href="https://android-review.googlesource.com/#/q/I0bf4dafdbd0ef7a9ada684fe48ab7b7edec8b4a5">I0bf4d</a>
+      )
+    </li>
+    <li>
+      Removed unnecessary
+      <code translate="no" dir="ltr">com.google.guava:guava</code>
+      and
+      <code translate="no" dir="ltr">kotlinx-coroutines-guava</code>
+      dependencies from
+      <code translate="no" dir="ltr">camera-compose</code>
+      , resolving R8 missing-class errors for
+      <code translate="no" dir="ltr">j2objc-annotations</code>
+      in minified release builds. (
+      <a href="https://android-review.googlesource.com/#/q/Ic63b308638206deecb66fac22aadea9a2bf8f312">Ic63b3</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/587484144">b/587484144</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">ImageCapture</code>
+      flash capture could hang when using the torch as flash (for example, with
+      <code translate="no" dir="ltr">VideoCapture</code>
+      or on certain devices) if the camera never confirmed enabling the torch. (
+      <a href="https://android-review.googlesource.com/#/q/Ia8dfa871e0cba627f32b0deda7cc2721f58b4dd7">Ia8dfa</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where pending
+      <code translate="no" dir="ltr">startFocusAndMetering</code>
+      and
+      <code translate="no" dir="ltr">cancelFocusAndMetering</code>
+      futures could fail to cancel immediately with
+      <code translate="no" dir="ltr">OperationCanceledException</code>
+      when all use cases were unbound or the camera was closed. (
+      <a href="https://android-review.googlesource.com/#/q/I3ca2cc0564f5fef96f74c0205f4eda2799d7fe56">I3ca2c</a>
+      )
+    </li>
+    <li>
+      Fixed a bug in
+      <code translate="no" dir="ltr">ImageAnalysis</code>
+      where silent executor task drops, uncaught
+      <code translate="no" dir="ltr">Throwable</code>
+      s, or duplicate
+      <code translate="no" dir="ltr">ImageProxy.close()</code>
+      calls could leak processed images or violate single-frame serialization, causing
+      <code translate="no" dir="ltr">IllegalStateException: maxImages (4) has already been acquired</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ife830c37d9d3e3d5cf6071dd5ff3336f58aa2c6a">Ife830</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where image capture could time out after rebinding Extensions use cases on some Samsung devices running newer Android versions. (
+      <a href="https://android-review.googlesource.com/#/q/I72af048ffc33859fa8b5b6c8165e6860cb3d7d6d">I72af0</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">PreviewView</code>
+      in
+      <code translate="no" dir="ltr">PERFORMANCE</code>
+      mode losing its scale when detached and reattached within the same frame at unchanged window bounds on API levels 29-31. (
+      <a href="https://android-review.googlesource.com/#/q/I90aae38b3cc0932f6ca9a4fbc71970284f4dae33">I90aae</a>
+      )
+    </li>
+    <li>
+      Fixed UI jank when calling
+      <code translate="no" dir="ltr">CameraInfo.getZoomState()</code>
+      ,
+      <code translate="no" dir="ltr">CameraControl.setZoomRatio()</code>
+      , or
+      <code translate="no" dir="ltr">CameraControl.setLinearZoom()</code>
+      while an extension mode is bound on API 35+ devices by caching extension zoom range characteristics. (
+      <a href="https://android-review.googlesource.com/#/q/I63013f7cd3c52e7c512012a41ca853be1045c616">I63013</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/585229301">b/585229301</a>
+      )
+    </li>
+    <li>
+      Fixed over-saturated colors in Dolby Vision video recordings on Xiaomi 17 Pro Max. (
+      <a href="https://android-review.googlesource.com/#/q/Ibc27e55e626e3997f37be4807018495f420e891e">Ibc27e</a>
+      )
+    </li>
+    <li>
+      Excluded physical camera IDs 2 and 3 on OPPO Find N3 Flip (PHT110) from
+      <code translate="no" dir="ltr">CameraInfo.getPhysicalCameraInfos()</code>
+      to prevent camera capture hangs and disconnects. (
+      <a href="https://android-review.googlesource.com/#/q/I270e8820139121d80c3f1e0ae77e041c1211bab8">I270e8</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">CameraXViewfinder</code>
+      showing a stretched or misoriented preview during display rotation, including on external displays (in
+      <code translate="no" dir="ltr">ImplementationMode.EXTERNAL</code>
+      or with pre-applied streams) and with
+      <code translate="no" dir="ltr">CameraEffect</code>
+      or stream sharing, and falling back to
+      <code translate="no" dir="ltr">ImplementationMode.EMBEDDED</code>
+      on API levels below 29 for pre-applied streams.
+      <code translate="no" dir="ltr">CameraXViewfinder</code>
+      now always orients the preview upright relative to the display regardless of
+      <code translate="no" dir="ltr">Preview</code>
+      target rotation; to rotate the viewfinder UI, apply a Compose rotation modifier in
+      <code translate="no" dir="ltr">ImplementationMode.EMBEDDED</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Iac3c0f71a6124423adcff74167132c286592b19a">Iac3c0</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where recording with
+      <code translate="no" dir="ltr">MediaStoreOutputOptions</code>
+      failed with
+      <code translate="no" dir="ltr">ERROR_INVALID_OUTPUT_OPTIONS</code>
+      on some devices when the target media folder no longer existed. (
+      <a href="https://android-review.googlesource.com/#/q/I37f92e988d5580b763d9a0a68134e1330ac6b8d1">I37f92</a>
+      )
+    </li>
+    <li>
+      Fixed an
+      <code translate="no" dir="ltr">IllegalStateException</code>
+      in
+      <code translate="no" dir="ltr">VideoCapture</code>
+      when the video encoder's supported size range would require a crop larger than the camera output. (
+      <a href="https://android-review.googlesource.com/#/q/I6233bda2341fdcf7c87748aaf39d66da3dd9ea5f">I6233b</a>
+      )
+    </li>
+    <li>
+      Fixed a native camera HAL crash during camera session stop on Samsung Galaxy A54 5G devices. (
+      <a href="https://android-review.googlesource.com/#/q/I06d84c4a7d72a40088c309346bfb47e738b6e24c">I06d84</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">PreviewView</code>
+      showing a stretched preview during 90-degree display rotations, and not following display rotation changes when a
+      <code translate="no" dir="ltr">CameraEffect</code>
+      is applied or the preview shares a stream with other use cases unless
+      <code translate="no" dir="ltr">Preview.setTargetRotation()</code>
+      is called. With a
+      <code translate="no" dir="ltr">CameraEffect</code>
+      applied to the preview,
+      <code translate="no" dir="ltr">PreviewView</code>
+      may ignore
+      <code translate="no" dir="ltr">Preview.setTargetRotation()</code>
+      and orient the preview upright relative to the display. (
+      <a href="https://android-review.googlesource.com/#/q/I5656498cddaac54049c3e775955f54b64c901e5a">I56564</a>
+      )
+    </li>
+    <li>
+      Fixed camera failure when using HLG10 with video stabilization and UHD resolution on Samsung Galaxy S26 series devices. This combination is now reported as unsupported. (
+      <a href="https://android-review.googlesource.com/#/q/I3d500bbee699c6d4a49dff03b9811ff6100890b8">I3d500</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where a
+      <code translate="no" dir="ltr">UseCase</code>
+      such as
+      <code translate="no" dir="ltr">Preview</code>
+      repeatedly requested a new
+      <code translate="no" dir="ltr">Surface</code>
+      after its
+      <code translate="no" dir="ltr">SurfaceProvider</code>
+      declined the
+      <code translate="no" dir="ltr">SurfaceRequest</code>
+      via
+      <code translate="no" dir="ltr">willNotProvideSurface()</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I85a9b73d28b7a5eca30708b76da5691f344f2e0f">I85a9b</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where HDR video recording could fail on Samsung Galaxy Z Fold8 devices. (
+      <a href="https://android-review.googlesource.com/#/q/I05b749f1d2899ddfef3ad07366341efe8dcc8132">I05b74</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where the preview could stay black after its
+      <code translate="no" dir="ltr">SurfaceRequest</code>
+      was invalidated, e.g. when
+      <code translate="no" dir="ltr">CameraXViewfinder</code>
+      recreates its
+      <code translate="no" dir="ltr">Surface</code>
+      , while
+      <code translate="no" dir="ltr">Preview</code>
+      shares the camera stream with other use cases. (
+      <a href="https://android-review.googlesource.com/#/q/I511424b4835c924070432d8fa901021faeb6540e">I51142</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">PreviewView</code>
+      in
+      <code translate="no" dir="ltr">PERFORMANCE</code>
+      mode showing a sideways or stretched preview when a
+      <code translate="no" dir="ltr">CameraEffect</code>
+      is applied or the preview shares a stream with other use cases, and the target rotation differs from the camera output orientation, e.g. after
+      <code translate="no" dir="ltr">Preview.setTargetRotation()</code>
+      . On API levels below 29,
+      <code translate="no" dir="ltr">PreviewView</code>
+      now uses a
+      <code translate="no" dir="ltr">TextureView</code>
+      when a
+      <code translate="no" dir="ltr">CameraEffect</code>
+      is applied or the preview shares a stream with other use cases. (
+      <a href="https://android-review.googlesource.com/#/q/I0749c197ea0e78008716107cfee6c7ea55dae5f4">I0749c</a>
+      )
+    </li>
+    <li>
+      Fixed solid green video when recording HLG10 video with video or preview stabilization enabled on Samsung devices with the Snapdragon 8 Gen 2 chipset, such as Galaxy S23 Ultra, Z Flip5 and Z Fold5. (
+      <a href="https://android-review.googlesource.com/#/q/I25fb54a26fa59a1b3102025cd306ea767b2743fa">I25fb5</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">SessionConfigCamera2Interop</code>
+      propagation so session-level template overrides, callbacks, and request options apply cleanly across
+      <code translate="no" dir="ltr">VideoCapture</code>
+      ,
+      <code translate="no" dir="ltr">StreamSharing</code>
+      , and
+      <code translate="no" dir="ltr">ImageCapture</code>
+      without affecting one-shot still capture templates. (
+      <a href="https://android-review.googlesource.com/#/q/I574e489294b3d79de6772915ddab766c77f0e091">I574e4</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">Camera2CameraControl</code>
+      and
+      <code translate="no" dir="ltr">applyInteropAsync</code>
+      returned
+      <code translate="no" dir="ltr">ListenableFuture</code>
+      s could complete before repeating
+      <code translate="no" dir="ltr">CaptureCallback</code>
+      s invoked for the same frame. (
+      <a href="https://android-review.googlesource.com/#/q/I0cd7eded89cd4c03df0f9ab4697c957e31e9e582">I0cd7e</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">ImageCapture</code>
+      saving to
+      <code translate="no" dir="ltr">MediaStore</code>
+      could leave incomplete entries on I/O failure or fail to report
+      <code translate="no" dir="ltr">ContentResolver</code>
+      runtime errors as
+      <code translate="no" dir="ltr">ERROR_FILE_IO</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Id77e2dcdda8a01617f252d154a9845e726654f64">Id77e2</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">Recorder</code>
+      could fail to start subsequent recordings when the video encoder surface was released before the video source transitioned to
+      <code translate="no" dir="ltr">INACTIVE</code>
+      during rapid lifecycle changes. (
+      <a href="https://android-review.googlesource.com/#/q/I5d7ddb996106cc913ee2e3a726f3085fed60daed">I5d7dd</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">PreviewView</code>
+      with
+      <code translate="no" dir="ltr">ImplementationMode.PERFORMANCE</code>
+      (
+      <code translate="no" dir="ltr">SurfaceView</code>
+      ) threw an
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      when used with Camera2 Extensions on Android 13 (API 33).
+      <code translate="no" dir="ltr">CameraXViewfinder</code>
+      now also falls back to
+      <code translate="no" dir="ltr">ImplementationMode.EMBEDDED</code>
+      by default in this case. (
+      <a href="https://android-review.googlesource.com/#/q/I5f719f428526d23bb9f8cfca3e212b7bab92ab38">I5f719</a>
+      )
+    </li>
+    <li>
+      Added support for querying and enabling hidden vendor-defined custom extension modes, allowing apps to utilize OEM-specific camera extension modes that are not defined as standard public modes in
+      <code translate="no" dir="ltr">ExtensionMode</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I7293f88be3a3e083b1ef720caca77c488dc15dad">I7293f</a>
+      )
+    </li>
+    <li>
+      Fixed a native thread leak when unbinding
+      <code translate="no" dir="ltr">VideoCapture</code>
+      , which left one media framework thread behind per bind. (
+      <a href="https://android-review.googlesource.com/#/q/If57302fe131c0771a60083be3a5128f99c1f5f77">If5730</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/573671138">b/573671138</a>
+      )
+    </li>
+    <li>
+      Fixed audio silence detection and an
+      <code translate="no" dir="ltr">AudioRecord</code>
+      leak after the first recording on some devices running Android 10+. (
+      <a href="https://android-review.googlesource.com/#/q/I0ed196b36ba15439de1adf75b1cde3a1c5268a56">I0ed19</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where a lower resolution, e.g. HD video instead of FHD, was selected when preview stabilization is enabled and the streams are shared. (
+      <a href="https://android-review.googlesource.com/#/q/I4061829c35399bdd8e0470136cde73e4f204ba7d">I40618</a>
+      )
+    </li>
+    <li>
+      Fixed an
+      <code translate="no" dir="ltr">AssertionError</code>
+      crash in
+      <code translate="no" dir="ltr">Recorder</code>
+      when a persistent recording is stopped while the camera is being rebound. (
+      <a href="https://android-review.googlesource.com/#/q/Iaee34a1ecc3ba2557c536f6dbfef39c9292a5bdf">Iaee34</a>
+      )
+    </li>
+    <li>
+      Fixed a crash caused by
+      <code translate="no" dir="ltr">RejectedExecutionException</code>
+      when the executor set via
+      <code translate="no" dir="ltr">Recorder.Builder.setExecutor()</code>
+      is shut down while the encoder is still active. (
+      <a href="https://android-review.googlesource.com/#/q/I7ffe94d5c7be466efdac72e8f9a311e0ce7aa526">I7ffe9</a>
+      )
+    </li>
+    <li>
+      Fixed an
+      <code translate="no" dir="ltr">AssertionError</code>
+      crash in
+      <code translate="no" dir="ltr">Recorder</code>
+      when a new recording is started while the previous one is still stopping and the camera is then unbound. (
+      <a href="https://android-review.googlesource.com/#/q/I540f1dda765c399e3adbfb1e0cfdd62cb5189e17">I540f1</a>
+      )
+    </li>
+    <li>
+      Fixed HLG10 support reported without a hardware encoder. (
+      <a href="https://android-review.googlesource.com/#/q/I4eb505eaf2ea77a476a55e2da210f99ec53d175c">I4eb50</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">PreviewView</code>
+      had incorrect rotation or mirroring when
+      <code translate="no" dir="ltr">Preview</code>
+      was configured with a non-default
+      <code translate="no" dir="ltr">MirrorMode</code>
+      (such as
+      <code translate="no" dir="ltr">MIRROR_MODE_ON</code>
+      on a back camera or
+      <code translate="no" dir="ltr">MIRROR_MODE_OFF</code>
+      on a front camera) or used with a
+      <code translate="no" dir="ltr">CameraEffect</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Idab15d93c308ecbeaec882d91095dd41fe80cd01">Idab15</a>
+      )
+    </li>
+    <li>
+      Fixed 10-bit HDR dynamic ranges being reported as supported on devices that list dynamic range profiles without the DYNAMIC_RANGE_TEN_BIT capability. (
+      <a href="https://android-review.googlesource.com/#/q/Ia8e184be4ca92996c922d027afa199cac096adff">Ia8e18</a>
+      )
+    </li>
+    <li>
+      Aligned the
+      <code translate="no" dir="ltr">GNU_RELRO</code>
+      segment end to 16 KB page boundaries in
+      <code translate="no" dir="ltr">camera-core</code>
+      JNI libraries (
+      <code translate="no" dir="ltr">libsurface_util_jni.so</code>
+      and
+      <code translate="no" dir="ltr">libimage_processing_util_jni.so</code>
+      ) by passing
+      <code translate="no" dir="ltr">-Wl,-z,common-page-size=16384</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ia12ae8aaefb871c64ffc7d3782a89e5b797340af">Ia12ae</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/569434844">b/569434844</a>
+      )
+    </li>
+    <li>
+      Fixed an issue on certain Android 16 devices where use cases such as
+      <code translate="no" dir="ltr">ImageAnalysis</code>
+      could stop receiving frames when rebinding use cases or switching between front and back cameras. (
+      <a href="https://android-review.googlesource.com/#/q/If093fc3565c2fd81cf1a4d9cf0771cb4341d2a5e">If093f</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/538140458">b/538140458</a>
+      )
+    </li>
+    <li>
+      Fixed an issue on certain devices where Low Light Boost could not be enabled for Preview when preview stabilization is active, and updated
+      <code translate="no" dir="ltr">LowLightBoostState</code>
+      to accurately report OFF if the camera device cannot enable Low Light Boost. (
+      <a href="https://android-review.googlesource.com/#/q/Iaee712dbf3d2b3dcf8524e025a5c2589d196d3a5">Iaee71</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where the gain map of a JPEG/R (Ultra HDR) image saved to a file by ImageCapture was truncated on devices with LargeJpegImageQuirk (e.g. Samsung Galaxy S22 and A52), so the saved file decoded as a plain SDR JPEG. (
+      <a href="https://android-review.googlesource.com/#/q/Id7f8defef065222e3a07cadec77e7880cdabe086">Id7f8d</a>
+      )
+    </li>
+  </ul>
+  <p><strong>External Contribution</strong></p>
+  <ul>
+    <li>
+      Fixed DNG files from consecutive RAW captures with the same bound
+      <code translate="no" dir="ltr">ImageCapture</code>
+      carrying the first capture's metadata (timestamp, exposure time, ISO, white balance). (
+      <a href="https://android-review.googlesource.com/#/q/Iec24002a7ba5317b88ff7d04e864af2b5166b7b3">Iec240</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/577393722">b/577393722</a>
+      )
+    </li>
+  </ul>
+  <h2 id="camera_viewfinder_compose_version_10_2" data-text="Camera Viewfinder Compose Version 1.0" tabindex="-1">Camera Viewfinder Compose Version 1.0</h2>

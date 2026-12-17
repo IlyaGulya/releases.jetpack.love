@@ -1,0 +1,79 @@
+libraryId: text-vertical
+groupId: androidx.text-vertical
+version: 1.0.0
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0" data-text="Version 1.0.0" tabindex="-1">Version 1.0.0</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.text:text-vertical:1.0.0</code>
+    and
+    <code translate="no" dir="ltr">androidx.text:text-vertical-compose:1.0.0</code>
+    are released. Version 1.0.0 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/cd8ce2bdb21194a81a76325a8e65dad5d7e28681..b87e31a5d9cae71b0950b24659ac92a79b30d315/text">these commits</a>
+    .
+  </p>
+  <p><strong>Major features of 1.0.0:</strong></p>
+  <ul>
+    <li>
+      <code translate="no" dir="ltr">VerticalTextLayout</code>
+      breaks text into vertical columns and draws them, mainly for Japanese. By default, Japanese characters stay upright and Latin characters turn sideways.
+      <code translate="no" dir="ltr">TextOrientation</code>
+      changes this for all text, and
+      <code translate="no" dir="ltr">TextOrientationSpan</code>
+      changes it for a range.
+      <code translate="no" dir="ltr">TextOrientationSpan.CombineUpright</code>
+      combines a few characters into one horizontal block (tate-chu-yoko).
+    </li>
+    <li>
+      <code translate="no" dir="ltr">RubySpan</code>
+      adds ruby text, the small reading aid next to the base text.
+      <code translate="no" dir="ltr">EmphasisSpan</code>
+      adds emphasis marks such as dots or circles.
+      <code translate="no" dir="ltr">AnnotationPosition</code>
+      sets which side they appear on.
+      <code translate="no" dir="ltr">FontShearSpan</code>
+      slants vertical text like italics.
+    </li>
+    <li>
+      <code translate="no" dir="ltr">RubySpan</code>
+      and
+      <code translate="no" dir="ltr">EmphasisSpan</code>
+      also work in horizontal text layouts such as
+      <code translate="no" dir="ltr">StaticLayout</code>
+      .
+    </li>
+    <li>
+      The
+      <code translate="no" dir="ltr">text-vertical-compose</code>
+      artifact adds the
+      <code translate="no" dir="ltr">VerticalText</code>
+      composable and
+      <code translate="no" dir="ltr">VerticalTextStyle</code>
+      .
+      <code translate="no" dir="ltr">VerticalText</code>
+      accepts
+      <code translate="no" dir="ltr">String</code>
+      ,
+      <code translate="no" dir="ltr">AnnotatedString</code>
+      , and
+      <code translate="no" dir="ltr">Spanned</code>
+      text. Use
+      <code translate="no" dir="ltr">maxColumns</code>
+      ,
+      <code translate="no" dir="ltr">minColumns</code>
+      , and
+      <code translate="no" dir="ltr">overflow</code>
+      to control its size and clipping. The
+      <code translate="no" dir="ltr">buildVerticalText</code>
+      DSL adds ruby text, emphasis marks, orientation, and styles.
+    </li>
+    <li>
+      The library supports Android 7.0 (API level 24) and higher. On Android 16 (API level 36) and higher, it uses
+      <a href="/reference/android/graphics/Paint#VERTICAL_TEXT_FLAG"><code translate="no" dir="ltr">Paint.VERTICAL_TEXT_FLAG</code></a>
+      . On lower versions, it uses its own fallback to draw vertical text. The
+      <code translate="no" dir="ltr">text-vertical</code>
+      APIs follow Kotlin style and also work from Java.
+    </li>
+  </ul>

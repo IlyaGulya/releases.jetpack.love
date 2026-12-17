@@ -1,0 +1,182 @@
+libraryId: wear-compose
+groupId: androidx.wear
+version: 1.8.0-beta01
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.8.0-beta01" data-text="Version 1.8.0-beta01" tabindex="-1">Version 1.8.0-beta01</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.wear.compose:compose-*:1.8.0-beta01</code>
+    is released. Version 1.8.0-beta01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..7ab99dc77acff2cca1a3f402761942f4ef02536e/wear/compose">these commits</a>
+    .
+  </p>
+  <p>The 1.8.0-beta01 release of Compose for Wear OS indicates that this release of the library is feature complete and the API is locked. Wear Compose 1.8.0-beta01 includes the following new functionality:</p>
+  <ul>
+    <li>
+      Added support for the Wear 8 System Status Bar with updates to
+      <code translate="no" dir="ltr">AppScaffold</code>
+      and
+      <code translate="no" dir="ltr">ScreenScaffold</code>
+      . Also introduced
+      <code translate="no" dir="ltr">Modifier.suppressStatusBar</code>
+      for screens that cannot currently support the System Status Bar, and
+      <code translate="no" dir="ltr">LocalTimeSource</code>
+      so that tests and previews can update the time when falling back to
+      <code translate="no" dir="ltr">TimeText</code>
+      prior to Wear 8.
+    </li>
+    <li>
+      Rotary and fling snapping of
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      now step through tall items in several snaps instead of skipping to their center in a single snap. By default, an item taller than the band around the center of a round screen in which it is fully visible is split into equal segments, each with its own snap point. The new
+      <code translate="no" dir="ltr">Modifier.snapSegmentThreshold</code>
+      in
+      <code translate="no" dir="ltr">TransformingLazyColumnItemScope</code>
+      customizes how an item is split, or keeps it whole if the
+      <code translate="no" dir="ltr">threshold</code>
+      &gt;=
+      <code translate="no" dir="ltr">measuredHeight</code>
+      .
+    </li>
+    <li>
+      <code translate="no" dir="ltr">Dialog</code>
+      now supports predictive back gestures from API 36 onwards, providing haptic feedback at the dismiss threshold and matching Navigation 3 exit transitions
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">PullToRefreshBox</code>
+      , which has drag distances and refresh thresholds tailored for Wear OS devices.
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">AlertDialog</code>
+      one-handed gestures for scrolling,
+      <code translate="no" dir="ltr">AlertDialogDefaults.ConfirmButton</code>
+      and
+      <code translate="no" dir="ltr">AlertDialogDefaults.EdgeButton</code>
+      .
+    </li>
+    <li>
+      <code translate="no" dir="ltr">Slider</code>
+      now has a discrete integer steps overload and
+      <code translate="no" dir="ltr">showMinimumSegment</code>
+      parameter.
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">DurationPicker</code>
+      which allows users to select a duration (as opposed to the existing
+      <code translate="no" dir="ltr">TimePicker</code>
+      , which should only be used to select a time).
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">Modifier.drawCurvedToEdge</code>
+      , which transforms a component to an arc around the border of its circular, parent container. This warps everything (not just
+      <code translate="no" dir="ltr">curvedText</code>
+      ) and is a performant alternative to
+      <code translate="no" dir="ltr">CurvedLayout</code>
+      .
+    </li>
+  </ul>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">AlertDialogDefaults.EdgeButton</code>
+      and
+      <code translate="no" dir="ltr">AlertDialogDefaults.ConfirmButton</code>
+      gesture overloads to accept required
+      <code translate="no" dir="ltr">gestureEnabled</code>
+      , added
+      <code translate="no" dir="ltr">AlertDialogDefaults.confirmGestureLabel</code>
+      , removed
+      <code translate="no" dir="ltr">AlertDialogDefaults.GestureDisabled</code>
+      , and defaulted
+      <code translate="no" dir="ltr">gestureVisibilityThreshold</code>
+      (where
+      <code translate="no" dir="ltr">0f</code>
+      now activates as soon as any part of the button is visible rather than disabling gestures). (
+      <a href="https://android-review.googlesource.com/#/q/I9ed9df426105688108ec2ec60369c5045eb25dad">I9ed9d</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed an issue in
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      where resizing an item above the anchor with
+      <code translate="no" dir="ltr">Modifier.animateItem()</code>
+      triggered a placement animation that overlapped following items. (
+      <a href="https://android-review.googlesource.com/#/q/I2fcfcf11d3ccaf3e0fa99a3045c30ab8cc946154">I2fcfc</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">TransformingLazyColumnDefaults.snapFlingBehavior</code>
+      now uses the same springs as rotary snapping for its final snap animation. (
+      <a href="https://android-review.googlesource.com/#/q/I4d3f57fd23be0330bab9629f3fd3ce141d9c384d">I4d3f5</a>
+      )
+    </li>
+    <li>
+      Fixed an issue in
+      <code translate="no" dir="ltr">TransformingLazyColumnState.animateScrollToItem</code>
+      where items with changing transformed heights could jump when the scroll finished, or where scrolling to a visible item with a
+      <code translate="no" dir="ltr">scrollOffset</code>
+      could go in the wrong direction. (
+      <a href="https://android-review.googlesource.com/#/q/I2a9b18e541ced794c4d9c861d629dab247e54207">I2a9b1</a>
+      )
+    </li>
+    <li>
+      Fixed an issue in
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      where the anchor item's
+      <code translate="no" dir="ltr">scrollProgress</code>
+      ,
+      <code translate="no" dir="ltr">transformedHeight</code>
+      , and anchor handoff lagged by one frame during mid-list scrolling. (
+      <a href="https://android-review.googlesource.com/#/q/I3bc1c962f41e0c2e9faa0b0f6125b904bf8e9bbc">I3bc1c</a>
+      )
+    </li>
+    <li>
+      One-handed gesture indicators now use system-provided, OEM-customizable hint animations when available on Wear SDK 37.2+, falling back to the built-in animations otherwise. (
+      <a href="https://android-review.googlesource.com/#/q/I476ba9e0f2097dd249b4d4d66087d4812f0caa1f">I476ba</a>
+      )
+    </li>
+    <li>
+      One-handed gestures now honor each gesture's
+      <code translate="no" dir="ltr">LocalHapticFeedback</code>
+      instead of sharing a single
+      <code translate="no" dir="ltr">HapticFeedback</code>
+      instance per View. (
+      <a href="https://android-review.googlesource.com/#/q/I0140c10036c606ded14f07c7e9b6a1fc33b10c44">I0140c</a>
+      )
+    </li>
+    <li>
+      Improved
+      <code translate="no" dir="ltr">AnimatedText</code>
+      draw performance and reduced per-frame allocations. (
+      <a href="https://android-review.googlesource.com/#/q/I66c4237f00cad860aa884fd66e539cb3a096844a">I66c42</a>
+      )
+    </li>
+    <li>
+      One-handed gesture indicators are no longer shown while the device is in ambient mode or the screen is off. (
+      <a href="https://android-review.googlesource.com/#/q/I15fcfe0f6652b8a64b61a72e810f77e87cd7f9b8">I15fcf</a>
+      )
+    </li>
+    <li>
+      Changed
+      <code translate="no" dir="ltr">TransformingLazyColumn</code>
+      scroll offsets (
+      <code translate="no" dir="ltr">anchorItemScrollOffset</code>
+      ,
+      <code translate="no" dir="ltr">initialAnchorItemScrollOffset</code>
+      , and
+      <code translate="no" dir="ltr">scrollOffset</code>
+      in scroll methods) to be relative to each item's untransformed (measured) center rather than its transformed center, so scroll offsets vary linearly across transformed items and restore accurately. (
+      <a href="https://android-review.googlesource.com/#/q/I143a191487c38fb95459371854c3f2d4131ebb3a">I143a1</a>
+      )
+    </li>
+  </ul>

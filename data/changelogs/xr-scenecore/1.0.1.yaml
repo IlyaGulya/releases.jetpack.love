@@ -1,0 +1,39 @@
+libraryId: xr-scenecore
+groupId: androidx.xr
+version: 1.0.1
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.0.1" data-text="Version 1.0.1" tabindex="-1">Version 1.0.1</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.xr.scenecore:scenecore-*:1.0.1</code>
+    is released. Version 1.0.1 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/9b00eff832fffc1d21c92cc05e2dc7fc9fad5072..345da02292dfade977ea418b3dead9650f95d4a7/xr/scenecore">these commits</a>
+    .
+  </p>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">scenecore-spatial-rendering</code>
+      to
+      <code translate="no" dir="ltr">com.google.ar:impress:1.0.1</code>
+      , which includes the following fixes:
+      <ul>
+        <li>
+          Fixed a crash that could occur when a
+          <code translate="no" dir="ltr">CustomMesh</code>
+          is released before the
+          <code translate="no" dir="ltr">MeshEntity</code>
+          that renders it.
+        </li>
+        <li>
+          Fixed swapped left and right eye views during top-bottom (
+          <code translate="no" dir="ltr">SurfaceEntity.StereoMode.TOP_BOTTOM</code>
+          ) 3D video playback on Spatial API level 4 and above.
+        </li>
+        <li>Fixed a memory leak where Split Engine renderer connections and context references were retained after session destruction, preventing GPU and DMA-BUF allocations from being reclaimed.</li>
+      </ul>
+    </li>
+  </ul>

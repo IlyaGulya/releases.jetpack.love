@@ -1,0 +1,235 @@
+libraryId: compose-ui
+groupId: androidx.compose
+version: 1.14.0-alpha03
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.14.0-alpha03" data-text="Version 1.14.0-alpha03" tabindex="-1">Version 1.14.0-alpha03</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.ui:ui-*:1.14.0-alpha03</code>
+    is released. Version 1.14.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/ui">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">TestMode</code>
+      (with
+      <code translate="no" dir="ltr">TestMode.Default</code>
+      ,
+      <code translate="no" dir="ltr">TestMode.Disabled</code>
+      ,
+      <code translate="no" dir="ltr">TestMode.Element</code>
+      ,
+      <code translate="no" dir="ltr">TestMode.isInTestMode()</code>
+      , and
+      <code translate="no" dir="ltr">TestMode.current()</code>
+      ). Compose UI tests add
+      <code translate="no" dir="ltr">TestMode.Default</code>
+      to every composition so code can detect that it runs under a test. Tests can pass
+      <code translate="no" dir="ltr">TestMode.Disabled</code>
+      to turn test mode off or custom
+      <code translate="no" dir="ltr">TestMode.Element</code>
+      s in
+      <code translate="no" dir="ltr">ComposeUiTestConfig.effectContext</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I89ad4130ae0afafae0897b8cef62d5b8b5b0e3ed">I89ad4</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/228303840">b/228303840</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">BlurScope.grainIntensity</code>
+      ,
+      <code translate="no" dir="ltr">BackdropBlurScope.grainIntensity</code>
+      , and a
+      <code translate="no" dir="ltr">grainIntensity</code>
+      parameter on
+      <code translate="no" dir="ltr">BlurRadiusSpec.createRenderEffect</code>
+      ,
+      <code translate="no" dir="ltr">Modifier.blur</code>
+      , and
+      <code translate="no" dir="ltr">Modifier.backdropBlur</code>
+      to apply fine frosted grain over blurred output on Android 13 and above. (
+      <a href="https://android-review.googlesource.com/#/q/I31300a120ad911f30f652fcb8738cbfbcb4fedbe">I31300</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">Modifier.backdropBlur</code>
+      and
+      <code translate="no" dir="ltr">BackdropBlurScope</code>
+      to blur the content drawn behind a composable. Supported on Android 12 and above for uniform blurs, and Android 13 and above for spatially-varying blurs. (
+      <a href="https://android-review.googlesource.com/#/q/Id3b7c5a75ac6209e6fd8fd5249d4348c943117f5">Id3b7c</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">GraphicsLayerScope.backdropRenderEffect</code>
+      and a
+      <code translate="no" dir="ltr">backdropRenderEffect</code>
+      parameter on
+      <code translate="no" dir="ltr">Modifier.graphicsLayer</code>
+      to apply a
+      <code translate="no" dir="ltr">RenderEffect</code>
+      to the content drawn behind a composable. Supported on Android 12 and above. (
+      <a href="https://android-review.googlesource.com/#/q/I15f62d419fbff863f582a478fb0f2c9394782750">I15f62</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">GraphicsLayer.backdropRenderEffect</code>
+      to apply a
+      <code translate="no" dir="ltr">RenderEffect</code>
+      to the content drawn behind a layer on Android 12 and above, and
+      <code translate="no" dir="ltr">GraphicsContext.withDrawPass</code>
+      for standalone host views to drive backdrop updates. (
+      <a href="https://android-review.googlesource.com/#/q/Ib3b41fd197e052f2b63f7af3b9e59cd363a668dc">Ib3b41</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">TextureAtlas</code>
+      ,
+      <code translate="no" dir="ltr">buildTextureAtlas</code>
+      , and
+      <code translate="no" dir="ltr">rememberTextureAtlas</code>
+      to pack images, text, and custom drawings into a single
+      <code translate="no" dir="ltr">ImageBitmap</code>
+      of sprites. (
+      <a href="https://android-review.googlesource.com/#/q/I4a3964c576bbed917fd9349fb6da09e55f846595">I4a396</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/559951615">b/559951615</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">ComposeUiFlags.isCancelPointerInputOnUnplacedEnabled</code>
+      (disabled by default) to cancel active pointer input gestures when a Composable is unplaced while remaining attached to the composition. (
+      <a href="https://android-review.googlesource.com/#/q/I00811f4d738fab4c74eb40cbfa5681fed90ac403">I00811</a>
+      )
+    </li>
+    <li>
+      Added experimental
+      <code translate="no" dir="ltr">AndroidComposeUiFlags.isContentCaptureV2Enabled</code>
+      flag for Content Capture API v2. (
+      <a href="https://android-review.googlesource.com/#/q/Ic9150f74d6d4d42e8368f955d2e1a3a7e3fba7e9">Ic9150</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">VelocityTracker.addIndirectPointerInputChange</code>
+      to track indirect pointer input changes including historical changes. (
+      <a href="https://android-review.googlesource.com/#/q/Ib5e66581360e64f042cd43dfbbe7126bfeae810f">Ib5e66</a>
+      )
+    </li>
+    <li>
+      Added a
+      <code translate="no" dir="ltr">penumbra</code>
+      parameter to
+      <code translate="no" dir="ltr">SpotLight</code>
+      and
+      <code translate="no" dir="ltr">SpotLight.fromAngles</code>
+      to control the softness of the spotlight cone edge. The range of
+      <code translate="no" dir="ltr">coneAngleDegrees</code>
+      of a
+      <code translate="no" dir="ltr">SpotLight</code>
+      is narrowed from [0, 180] to [0, 90] and throws
+      <code translate="no" dir="ltr">IllegalArgumentException</code>
+      for values outside [0, 90]. (
+      <a href="https://android-review.googlesource.com/#/q/I24baa2bdefd2ae97582d9c1af8959b46baab7714">I24baa</a>
+      )
+    </li>
+    <li>
+      Removed
+      <code translate="no" dir="ltr">AndroidComposeUiFlags.isViewBasedSemanticsHandlerEnabled</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I8046567fc874a6526edbc532558651ff6fcff2fc">I80465</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/486998514">b/486998514</a>
+      )
+    </li>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">Devices</code>
+      (PHONE, FOLDABLE, TABLET, TV_720p, TV_1080p) and
+      <code translate="no" dir="ltr">PreviewScreenSizes</code>
+      to default
+      <code translate="no" dir="ltr">keyboardKind</code>
+      to
+      <code translate="no" dir="ltr">none</code>
+      instead of
+      <code translate="no" dir="ltr">virtual</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I8651f03a3db5e745950baec06202f5b435a3121f">I8651f</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Enabled
+      <code translate="no" dir="ltr">ComposeUiFlags.isCancelPointerInputOnUnplacedEnabled</code>
+      by default so active pointer input gestures are cancelled when a Composable is unplaced while remaining attached to the composition. (
+      <a href="https://android-review.googlesource.com/#/q/I49133b52e8f116d30b4b2a11cd780ac8359516b3">I49133</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">@PreviewWrapper</code>
+      being ignored when the
+      <code translate="no" dir="ltr">PreviewWrapperProvider</code>
+      is declared inside another class or object. (
+      <a href="https://android-review.googlesource.com/#/q/I406d02857280300c03cb0df19176a36ffd1fb639">I406d0</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/552675462">b/552675462</a>
+      )
+    </li>
+    <li>
+      Indirect pointer events injected with history now populate
+      <code translate="no" dir="ltr">IndirectPointerInputChange.historical</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I7f01d12c1e9cc9ebfa5ef8b66a5d38aac79d2990">I7f01d</a>
+      )
+    </li>
+    <li>
+      Reading
+      <code translate="no" dir="ltr">Color.Unspecified</code>
+      no longer recomputes the color on every access (
+      <a href="https://android-review.googlesource.com/#/q/I101e7c57c5b92783a6397ec4f615a460c6cd826a">I101e7</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">GraphicsLayer</code>
+      tracking of child layers when a layer stops drawing its only child layer, draws the same child layer more than once, or throws while drawing. (
+      <a href="https://android-review.googlesource.com/#/q/I3170b294a5afb67f52284a930a8b77f279bd518e">I3170b</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">SpanStyle.color</code>
+      now overrides an active
+      <code translate="no" dir="ltr">ShaderBrush</code>
+      on Android instead of being ignored while a shader is set. (
+      <a href="https://android-review.googlesource.com/#/q/I3e8cebff8bc8590388750550f8445501013ca5f8">I3e8ce</a>
+      )
+    </li>
+  </ul>
+  <p><strong>External Contribution</strong></p>
+  <ul>
+    <li>
+      Fixed a memory leak where a
+      <code translate="no" dir="ltr">LayoutNode</code>
+      could keep the modifiers of a removed
+      <code translate="no" dir="ltr">LayoutNode</code>
+      , or its own removed modifiers, and the objects they capture, reachable. (
+      <a href="https://android-review.googlesource.com/#/q/Iea4dbb60b14f3ce4296b9f9b335bc8b2fa7b3d54">Iea4db</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/566473059">b/566473059</a>
+      )
+    </li>
+  </ul>

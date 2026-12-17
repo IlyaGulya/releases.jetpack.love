@@ -1,0 +1,125 @@
+libraryId: compose-remote
+groupId: androidx.compose
+version: 1.0.0-alpha26
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.0.0-alpha26" data-text="Version 1.0.0-alpha26" tabindex="-1">Version 1.0.0-alpha26</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.compose.remote:remote-*:1.0.0-alpha26</code>
+    is released. Version 1.0.0-alpha26 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..cfe5777efa8d0b6cdef1a79385109e051fd69991/compose/remote">these commits</a>
+    .
+  </p>
+  <p><strong>New Features</strong></p>
+  <ul>
+    <li>
+      Added Bazel rules to simplify using
+      <code translate="no" dir="ltr">remote-generator</code>
+      in Bazel projects. (
+      <a href="https://android-review.googlesource.com/#/q/I0b491a6af88797850cc4ec0c22c7fd64a78ad264">I0b491</a>
+      )
+    </li>
+    <li>
+      Added 2D spatial focus navigation (left, right, up, down) and hierarchical enter/exit navigation to the Remote Compose focus system, supporting complex layouts and host-view interoperability. (
+      <a href="https://android-review.googlesource.com/q/Ie7202776cdc2bd47710d4e108249f6194f0766f4">Ie72027</a>
+      )
+    </li>
+    <li>
+      Introduced focus property keys (CAN_FOCUS, FOCUS_NEXT_ID, FOCUS_PREVIOUS_ID, FOCUS_LEFT_ID, FOCUS_RIGHT_ID, FOCUS_UP_ID, FOCUS_DOWN_ID) to allow fine-grained control over focusability and custom traversal paths. (
+      <a href="https://android-review.googlesource.com/q/Id2e999d940e1c279db55cc6d5e15e9ebddddf438">Id2e999</a>
+      )
+    </li>
+    <li>
+      Enabled hierarchical focus navigation using property bundles, supporting sequential TAB and Shift+TAB traversal across focusable components. (
+      <a href="https://android-review.googlesource.com/q/I7774bf71168508fb160b8a0f8fcda192f1bef2b5">I7774bf</a>
+      )
+    </li>
+  </ul>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">RemoteColor.createThemedRemoteColor(light, dark)</code>
+      for platform-agnostic light/dark themed colors. (
+      <a href="https://android-review.googlesource.com/#/q/I5050821fe2d0b8fa1d08d794b8c2342ea7d5c16b">I50508</a>
+      )
+    </li>
+    <li>
+      Exposed
+      <code translate="no" dir="ltr">runRemoteDocumentComposeUiTest</code>
+      ,
+      <code translate="no" dir="ltr">RemoteDocumentComposeUiTest</code>
+      (with
+      <code translate="no" dir="ltr">ByteArray</code>
+      <code translate="no" dir="ltr">setContent</code>
+      ), and
+      <code translate="no" dir="ltr">captureRootToImage()</code>
+      as public API. (
+      <a href="https://android-review.googlesource.com/#/q/I304215d9c046fe4729be688154c2780ecce0967a">I30421</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed late-load named variable overrides in embedded
+      <code translate="no" dir="ltr">RcPlayer</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I65e40da546c4dc2142d5ce8b8bf6291cc69395ff">I65e40</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">StateLayout</code>
+      partial relayout propagating stale active-pane coordinates during shared-element transitions. (
+      <a href="https://android-review.googlesource.com/#/q/I4653ef590b30a5881572d1a4eb521529142360dd">I4653e</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">DrawTextAnchored</code>
+      overwriting literal
+      <code translate="no" dir="ltr">NaN</code>
+      <code translate="no" dir="ltr">panY</code>
+      with
+      <code translate="no" dir="ltr">0</code>
+      during variable updates. (
+      <a href="https://android-review.googlesource.com/#/q/I508e27952985d7cae2cbade0a12707586d567fc3">I508e2</a>
+      )
+    </li>
+    <li>
+      Implemented
+      <code translate="no" dir="ltr">equals</code>
+      ,
+      <code translate="no" dir="ltr">hashCode</code>
+      , and
+      <code translate="no" dir="ltr">toString</code>
+      on
+      <code translate="no" dir="ltr">RemoteOffset</code>
+      and
+      <code translate="no" dir="ltr">RemoteDensity</code>
+      , and
+      <code translate="no" dir="ltr">toString</code>
+      on
+      <code translate="no" dir="ltr">RemoteComponent</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I1540ee417c6c3ce9fd293afe5e2f81788383e35e">I1540e</a>
+      )
+    </li>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">RemoteConfiguration.density</code>
+      to evaluate using the active
+      <code translate="no" dir="ltr">RemoteDensity.density</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I508491aa0f7c8bb2ae05530d1cf735d06423911b">I50849</a>
+      )
+    </li>
+    <li>
+      Fixed issue preventing 2D focus navigation from capturing initial focus when an enter key press was incorrectly intercepted. (
+      <a href="https://android-review.googlesource.com/q/I86badae007691fc3d2f98b9d26f43f98354b66be">I86bada</a>
+      )
+    </li>
+  </ul>

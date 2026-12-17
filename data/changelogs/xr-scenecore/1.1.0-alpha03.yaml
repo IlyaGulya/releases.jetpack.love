@@ -1,0 +1,136 @@
+libraryId: xr-scenecore
+groupId: androidx.xr
+version: 1.1.0-alpha03
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.1.0-alpha03" data-text="Version 1.1.0-alpha03" tabindex="-1">Version 1.1.0-alpha03</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.xr.scenecore:scenecore-*:1.1.0-alpha03</code>
+    is released. Version 1.1.0-alpha03 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/583ca0f7692aeccecd394e97332244a2ea533c57..2f558987402f44bd4fd56175d1655de8f6b07794/xr/scenecore">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">SurfaceEntity.Builder</code>
+      to create a
+      <code translate="no" dir="ltr">SurfaceEntity</code>
+      . It supports the same options as
+      <code translate="no" dir="ltr">SurfaceEntity.create</code>
+      , and can also set the
+      <code translate="no" dir="ltr">SurfaceEntity.BlendingMode</code>
+      at creation time with
+      <code translate="no" dir="ltr">setBlendingMode</code>
+      , which requires Spatial API version 4 (
+      <code translate="no" dir="ltr">SpatialApiVersions.SPATIAL_API_V4</code>
+      ). (
+      <a href="https://android-review.googlesource.com/#/q/I1a2e7f2cdc87ba8761bad4bf24b83bb6fbd50aff">I1a2e7</a>
+      )
+    </li>
+    <li>
+      Added
+      <code translate="no" dir="ltr">SurfaceEntity.BlendingMode</code>
+      and the
+      <code translate="no" dir="ltr">SurfaceEntity.blendingMode</code>
+      property to control how a
+      <code translate="no" dir="ltr">SurfaceEntity</code>
+      blends with the scene.
+      <code translate="no" dir="ltr">BlendingMode.TRANSPARENT</code>
+      (the default) blends the surface with the content behind it, treating its RGB values as not premultiplied by alpha;
+      <code translate="no" dir="ltr">BlendingMode.OPAQUE</code>
+      ignores alpha, so other objects appear in front of or behind the surface based on their actual distance. Setting
+      <code translate="no" dir="ltr">blendingMode</code>
+      requires Spatial API version 4 (
+      <code translate="no" dir="ltr">SpatialApiVersions.SPATIAL_API_V4</code>
+      ); on earlier versions
+      <code translate="no" dir="ltr">OPAQUE</code>
+      has no effect.
+      <code translate="no" dir="ltr">RequiresSpatialApi</code>
+      can now be applied to property setters. (
+      <a href="https://android-review.googlesource.com/#/q/I838d1a377263926910df4bda7536cea0161c99ca">I838d1</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed a
+      <code translate="no" dir="ltr">NullPointerException</code>
+      crash that could occur when a
+      <code translate="no" dir="ltr">Session</code>
+      is created off the main thread and the initial spatial state is delivered before the session finishes initializing. (
+      <a href="https://android-review.googlesource.com/#/q/I8251957b08044b7c24fc66b47ca48f9d783f2925">I82519</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">SceneCore</code>
+      <code translate="no" dir="ltr">InputEvent</code>
+      coordinates and hit transforms now account for activity-space scale and gravity-aligned rotation. (
+      <a href="https://android-review.googlesource.com/#/q/I6d2c0ac8120c78d1e29cb7a34aa300aaf68b893f">I6d2c0</a>
+      )
+    </li>
+    <li>
+      Fixed an R8 minification crash in release builds using
+      <code translate="no" dir="ltr">scenecore-spatial-rendering</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I7f728c52bf14155d19473e55cbca0fae62911885">I7f728</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">hitTest</code>
+      on a scaled
+      <code translate="no" dir="ltr">Entity</code>
+      returning a surface normal that was not unit length. (
+      <a href="https://android-review.googlesource.com/#/q/I131a107d375c8836a74a4a0cad741288ba489881">I131a1</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">SceneCore</code>
+      now preserves a stable activity-space heading at vertical scene-parent attitudes. (
+      <a href="https://android-review.googlesource.com/#/q/I0bdd28ee8268b745a3a4380b6dbae32e881a12ca">I0bdd2</a>
+      )
+    </li>
+    <li>
+      <code translate="no" dir="ltr">SceneCore</code>
+      <code translate="no" dir="ltr">ActivitySpace.hitTest</code>
+      queries and results now account for activity-space scale and gravity-aligned rotation. (
+      <a href="https://android-review.googlesource.com/#/q/I865fd8d94e674ab333c349908b077e1227eeb81c">I865fd</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where setting
+      <code translate="no" dir="ltr">MainPanelEntity</code>
+      size back to its initial dimensions after an external window resize did not take effect. (
+      <a href="https://android-review.googlesource.com/#/q/Ie40bec23cc7523fe8add179dedcdd98449792a4e">Ie40be</a>
+      )
+    </li>
+    <li>
+      Updated
+      <code translate="no" dir="ltr">scenecore-spatial-rendering</code>
+      to
+      <code translate="no" dir="ltr">com.google.ar:impress:1.1.0-alpha03</code>
+      to pick up native fixes, including fixing a double-delete crash on texture/material bindings during
+      <code translate="no" dir="ltr">DisposeAllResources()</code>
+      when exiting an XR session, and fixing swapped left/right eyes in top-bottom (
+      <code translate="no" dir="ltr">SurfaceEntity.StereoMode.TOP_BOTTOM</code>
+      ) 3D video on Spatial API level 4 and above. (
+      <a href="https://android-review.googlesource.com/q/Ic9bb51d3a54e32654381790515ef6eef0533ef32">Ic9bb51</a>
+      )
+    </li>
+    <li>
+      Upgraded the Guava dependency constraint to
+      <code translate="no" dir="ltr">33.7.2-android</code>
+      to fix
+      <code translate="no" dir="ltr">CVE-2026-102554</code>
+      . (
+      <a href="https://android-review.googlesource.com/q/Ic794b83db67213f546883f0eab269c6d2cf6c46b">Ic794b8</a>
+      ,
+      <a href="https://android-review.googlesource.com/q/I2de3c5536fc8decd10f4f90b3597d4ed900b0947">I2de3c5</a>
+      )
+    </li>
+  </ul>

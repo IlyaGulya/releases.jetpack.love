@@ -1,0 +1,186 @@
+libraryId: car-app
+groupId: androidx.car
+version: 1.9.0-alpha04
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.9.0-alpha04" data-text="Version 1.9.0-alpha04" tabindex="-1">Version 1.9.0-alpha04</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.car.app:app-*:1.9.0-alpha04</code>
+    is released. Version 1.9.0-alpha04 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/79a2dcb030436c38d006807afc5ada74c93890bf..9f04aeaa7de326824150d84e76c6731ec3180e11/car/app">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      <strong>Car API 9 Opt-In Removal</strong>
+      : Removed
+      <code translate="no" dir="ltr">@ExperimentalCarApi</code>
+      from Car API 9 APIs (no longer requires
+      <code translate="no" dir="ltr">@OptIn</code>
+      ), and removed obsolete experimental
+      <code translate="no" dir="ltr">setBanner</code>
+      /
+      <code translate="no" dir="ltr">getBanner</code>
+      methods from
+      <code translate="no" dir="ltr">PaneTemplate</code>
+      and
+      <code translate="no" dir="ltr">MediaPlaybackTemplate</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I471284ec32e3daf4b536d942812338b9593d195b">I47128</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/Ie1aac18184bd8ddeee6223ee478ef030c4206cde">Ie1aac</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I4b0527f714fb762041b1f11c35c3cb798f3cc207">I4b052</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I803cc7a373ef86989cde1d659e9b03cda43d5749">I803cc</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I3930da7fdbde211f827723bc1f50ff18d450bb70">I3930d</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I8ba5b10ed314e6de33bfb3cd88ff4e4dfa9021a5">I8ba5b</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/Iea6d67a1bc44347cfc52528154044f6d6d23b184">Iea6d6</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I7da54fc65baf9ba6f466f3f2af8982222ab2bca0">I7da54</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I9b22db70a082e878418e37ac61a0d135daa12740">I9b22d</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I3afbf63c0c42b6f70d81ed670665b7f69ef13374">I3afbf</a>
+      )
+    </li>
+    <li>
+      <strong>Icon Styling</strong>
+      : Deprecated
+      <code translate="no" dir="ltr">CarIcon.Builder(IconCompat)</code>
+      in favor of explicit styling APIs (
+      <code translate="no" dir="ltr">CarIcon.createTintedIcon</code>
+      ,
+      <code translate="no" dir="ltr">CarIcon.createOriginalIcon</code>
+      , or
+      <code translate="no" dir="ltr">CarIcon.Builder(IconCompat, CarIconStyle)</code>
+      ). (
+      <a href="https://android-review.googlesource.com/#/q/I4a1f12c9b290ca356182dccf6acd11c751bcb6ee">I4a1f1</a>
+      )
+    </li>
+    <li>
+      <strong>Media Playback</strong>
+      : Replaced experimental
+      <code translate="no" dir="ltr">MediaPlaybackStyle.Builder#setMediaAccentColor</code>
+      /
+      <code translate="no" dir="ltr">MediaPlaybackStyle#getMediaAccentColor</code>
+      with
+      <code translate="no" dir="ltr">MetadataExtras.KEY_MEDIA_ACCENT_COLOR</code>
+      and
+      <code translate="no" dir="ltr">KEY_MEDIA_ACCENT_COLOR_DARK</code>
+      for per-item accent colors, and added experimental Car API 10 video playback APIs (
+      <code translate="no" dir="ltr">setVideoEnabled</code>
+      ,
+      <code translate="no" dir="ltr">setAutoHideControlsEnabled</code>
+      ,
+      <code translate="no" dir="ltr">isVideoEnabled</code>
+      ,
+      <code translate="no" dir="ltr">isAutoHideControlsEnabled</code>
+      ) to
+      <code translate="no" dir="ltr">MediaPlaybackTemplate</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/If800f02219fb54cf9352943155e631b5465f2032">If800f</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I29c8c5e207cb464d75059ea230ea2dd90c7fdf18">I29c8c</a>
+      )
+    </li>
+    <li>
+      <strong>Template &amp; Constraint Updates</strong>
+      : Allowed nullable values in
+      <code translate="no" dir="ltr">SectionHeader.Builder#setHeadline(CharSequence)</code>
+      , allowed up to 2 titled content actions (including 1 optional primary action) in
+      <code translate="no" dir="ltr">SectionedItemTemplate</code>
+      , restricted
+      <code translate="no" dir="ltr">SectionedItemTemplate</code>
+      inside
+      <code translate="no" dir="ltr">MapWithContentTemplate</code>
+      to
+      <code translate="no" dir="ltr">RowSection</code>
+      and
+      <code translate="no" dir="ltr">GridSection</code>
+      , required at least 3 items in
+      <code translate="no" dir="ltr">SpotlightSection.Builder#build</code>
+      , and increased
+      <code translate="no" dir="ltr">InCallTemplate</code>
+      max content actions from 5 to 9. (
+      <a href="https://android-review.googlesource.com/#/q/I546a2cd187fd79f140e34c1bd208249bcbba4a99">I546a2</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I82d04ea7204126a27954f3bd067e943dc0a634d2">I82d04</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/If3cc4c337d097edd1756f29af621310216efb8ec">If3cc4</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/Ib974a30ce4b7f141f003ee144c2e46a1505cf933">Ib974a</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I79579a2be35257ef62efe3d607d975191617b3ca">I79579</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      <strong>
+        Android Automotive (
+        <code translate="no" dir="ltr">app-automotive</code>
+        )
+      </strong>
+      : Exposed
+      <code translate="no" dir="ltr">androidx.fragment:fragment</code>
+      as an
+      <code translate="no" dir="ltr">api</code>
+      dependency to fix
+      <code translate="no" dir="ltr">CarAppActivity</code>
+      lint
+      <code translate="no" dir="ltr">Instantiatable</code>
+      errors, added
+      <code translate="no" dir="ltr">BIND_ALLOW_ACTIVITY_STARTS</code>
+      when binding the renderer host on Android 14+, and fixed crashes in
+      <code translate="no" dir="ltr">TemplateSurfaceView</code>
+      before view model binding and on the error screen's "Check for updates" action (including support for non-Play app stores). (
+      <a href="https://android-review.googlesource.com/#/q/Id8d28aa8977ad7c1b73a6168a88b2517dda2b290">Id8d28</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/Ia7ddf849862a8bfe54c54b5ddb90e29421b9624f">Ia7ddf</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/Ib152aec72b462f2dd1cf45490a44221274a810b7">Ib152a</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I7d1781572ce9d020aa3a740d5972f04566cc3fa9">I7d178</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/396334725">b/396334725</a>
+      )
+    </li>
+    <li>
+      <strong>Core Library</strong>
+      : Fixed a
+      <code translate="no" dir="ltr">Cursor</code>
+      resource leak in
+      <code translate="no" dir="ltr">CarConnection</code>
+      , and fixed
+      <code translate="no" dir="ltr">equals()</code>
+      /
+      <code translate="no" dir="ltr">hashCode()</code>
+      implementations in
+      <code translate="no" dir="ltr">Action</code>
+      ,
+      <code translate="no" dir="ltr">Row</code>
+      ,
+      <code translate="no" dir="ltr">CondensedItem</code>
+      , and
+      <code translate="no" dir="ltr">Background</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I0f34b72c550e53439ae49971e85aa15222bfa368">I0f34b</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/585216819">b/585216819</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I077449910dd12c6a49238f88c76f61db345d3fc2">I07744</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I5be2b5a7c1a893fee9bcb387ef7b649079c35f44">I5be2b</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I9b22db70a082e878418e37ac61a0d135daa12740">I9b22d</a>
+      )
+    </li>
+  </ul>

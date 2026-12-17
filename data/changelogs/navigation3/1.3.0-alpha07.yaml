@@ -1,0 +1,60 @@
+libraryId: navigation3
+groupId: androidx.navigation3
+version: 1.3.0-alpha07
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.3.0-alpha07" data-text="Version 1.3.0-alpha07" tabindex="-1">Version 1.3.0-alpha07</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.navigation3:navigation3-*:1.3.0-alpha07</code>
+    is released. Version 1.3.0-alpha07 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..6861df0fb3d944d5919d45dcb32a2eb76f722bae/navigation3">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">NavDisplay</code>
+      overloads supporting predictive back animations via
+      <code translate="no" dir="ltr">predictivePopTransformSpec</code>
+      (
+      <code translate="no" dir="ltr">MutableContentTransform</code>
+      ), along with
+      <code translate="no" dir="ltr">NavDisplay.PredictivePopTransformKey</code>
+      and
+      <code translate="no" dir="ltr">NavDisplay.predictivePopTransformSpec</code>
+      metadata APIs. The previous
+      <code translate="no" dir="ltr">NavDisplay</code>
+      overloads with a default
+      <code translate="no" dir="ltr">predictivePopTransitionSpec</code>
+      have been hidden (
+      <code translate="no" dir="ltr">DeprecationLevel.HIDDEN</code>
+      ) for binary compatibility and replaced by overloads where
+      <code translate="no" dir="ltr">predictivePopTransitionSpec</code>
+      is a required parameter. Callers passing
+      <code translate="no" dir="ltr">predictivePopTransitionSpec</code>
+      positionally or as a trailing lambda must now pass it by name or migrate to
+      <code translate="no" dir="ltr">predictivePopTransformSpec</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I5a2334eb3fae697773dbbfc606e4cf32c2723cb4">I5a233</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/561731740">b/561731740</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed an issue where
+      <code translate="no" dir="ltr">NavEntryDecorator.onPop</code>
+      was not invoked when an entry was popped in the same frame that
+      <code translate="no" dir="ltr">NavDisplay</code>
+      or
+      <code translate="no" dir="ltr">rememberDecoratedNavEntries</code>
+      was removed from composition. (
+      <a href="https://android-review.googlesource.com/#/q/Icc1091caab0f86e1b63360957f8ac474fc4c38e3">Icc109</a>
+      )
+    </li>
+  </ul>

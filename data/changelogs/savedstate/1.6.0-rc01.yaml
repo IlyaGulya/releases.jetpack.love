@@ -1,0 +1,42 @@
+libraryId: savedstate
+groupId: androidx.savedstate
+version: 1.6.0-rc01
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.6.0-rc01" data-text="Version 1.6.0-rc01" tabindex="-1">Version 1.6.0-rc01</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.savedstate:savedstate-*:1.6.0-rc01</code>
+    is released. Version 1.6.0-rc01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/5086ec67fb0ed9263046241f1efff502af9cf5ba..e99287c531cd7db8d5dc38dddf44993bcd466e43/savedstate">these commits</a>
+    .
+  </p>
+  <p><strong>Behavior Changes</strong></p>
+  <ul>
+    <li>
+      Changed the default root key used when serializing non-structured root values to
+      <code translate="no" dir="ltr">SavedState</code>
+      from
+      <code translate="no" dir="ltr">""</code>
+      to
+      <code translate="no" dir="ltr">"value"</code>
+      , aligning with
+      <code translate="no" dir="ltr">kotlinx.serialization</code>
+      conventions and improving debuggability. (
+      <a href="https://android-review.googlesource.com/#/q/Id3e796f3abcf20842ee1f346a501e7c17c7e82ec">Id3e796</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed a collision during
+      <code translate="no" dir="ltr">SavedState</code>
+      serialization when a property uses
+      <code translate="no" dir="ltr">@SerialName("")</code>
+      by tracking the root explicitly instead of relying on an empty key. (
+      <a href="https://android-review.googlesource.com/#/q/Ia0dc2100529116b4e2d09582a3046ba1ffdbe512">Ia0dc2</a>
+      )
+    </li>
+  </ul>

@@ -1,0 +1,74 @@
+libraryId: camera-viewfinder
+groupId: androidx.camera
+version: 1.8.0-alpha01
+releaseDate: 2026-12-16
+#language=html
+changelogHtml: |
+  <h3 id="1.8.0-alpha01" data-text="Version 1.8.0-alpha01" tabindex="-1">Version 1.8.0-alpha01</h3>
+  <p>December 16, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.camera.viewfinder:viewfinder-compose:1.8.0-alpha01</code>
+    ,
+    <code translate="no" dir="ltr">androidx.camera.viewfinder:viewfinder-core:1.8.0-alpha01</code>
+    , and
+    <code translate="no" dir="ltr">androidx.camera.viewfinder:viewfinder-view:1.8.0-alpha01</code>
+    are released. Version 1.8.0-alpha01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/f10325d8016188131590e7b71ef776064836791f..b797707da60acae749a6a5e5ea7f8eba3d5eb33f/camera/viewfinder">these commits</a>
+    .
+  </p>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">Viewfinder</code>
+      and
+      <code translate="no" dir="ltr">ViewfinderView</code>
+      in
+      <code translate="no" dir="ltr">ImplementationMode.EXTERNAL</code>
+      to apply
+      <code translate="no" dir="ltr">TransformationInfo.sourceRotation</code>
+      for
+      <code translate="no" dir="ltr">TransformationMode.PRE_APPLIED</code>
+      sources on API 29+, and updated the default
+      <code translate="no" dir="ltr">ImplementationMode</code>
+      selection to fall back to
+      <code translate="no" dir="ltr">ImplementationMode.EMBEDDED</code>
+      on API levels below 29 when no mode is explicitly requested (for
+      <code translate="no" dir="ltr">ViewfinderView</code>
+      , when the
+      <code translate="no" dir="ltr">TransformationInfo</code>
+      is set before the surface session is requested). Explicit
+      <code translate="no" dir="ltr">ImplementationMode.EXTERNAL</code>
+      requests remain honored on all API levels; producers on API levels below 29 that request
+      <code translate="no" dir="ltr">EXTERNAL</code>
+      with frames already rotated to match the display should pass
+      <code translate="no" dir="ltr">sourceRotation = 0</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/I78877288b720e5ca1bb5642063176982e7353415">I78877</a>
+      )
+    </li>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">Viewfinder</code>
+      and
+      <code translate="no" dir="ltr">ViewfinderView</code>
+      in
+      <code translate="no" dir="ltr">ImplementationMode.EMBEDDED</code>
+      to apply
+      <code translate="no" dir="ltr">TransformationInfo.sourceRotation</code>
+      for
+      <code translate="no" dir="ltr">TransformationMode.PRE_APPLIED</code>
+      sources, ignored
+      <code translate="no" dir="ltr">TransformationInfo</code>
+      mirroring flags for
+      <code translate="no" dir="ltr">PRE_APPLIED</code>
+      sources, and fixed Compose
+      <code translate="no" dir="ltr">Viewfinder</code>
+      to track 180-degree display rotations. Producers whose frames are already rotated to match the display should pass
+      <code translate="no" dir="ltr">sourceRotation = 0</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ic4065799a9c3631c5be3063ac565e2adad0d5618">Ic4065</a>
+      )
+    </li>
+  </ul>
+  <h2 id="version_17_2" data-text="Version 1.7" tabindex="-1">Version 1.7</h2>
