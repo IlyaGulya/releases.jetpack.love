@@ -1,0 +1,120 @@
+libraryId: room3
+groupId: androidx.room3
+version: 3.1.0-rc01
+releaseDate: 2026-12-18
+#language=html
+changelogHtml: |
+  <h3 id="3.1.0-rc01" data-text="Version 3.1.0-rc01" tabindex="-1">Version 3.1.0-rc01</h3>
+  <p>December 18, 2026</p>
+  <p>
+    <code translate="no" dir="ltr">androidx.room3:room3-*:3.1.0-rc01</code>
+    is released. Version 3.1.0-rc01 contains
+    <a href="https://android.googlesource.com/platform/frameworks/support/+log/3e55c1ad889c6c0087b0bf6720b1a970b6e8ea3b..e722ce8edaf15e88f884a0272c515fbacbc7355e/room3">these commits</a>
+    .
+  </p>
+  <p><strong>API Changes</strong></p>
+  <ul>
+    <li>
+      Added
+      <code translate="no" dir="ltr">OpenFailureHandler</code>
+      and
+      <code translate="no" dir="ltr">RoomDatabase.Builder.setOpenFailureHandler</code>
+      to handle initial database open and configuration failures. (
+      <a href="https://android-review.googlesource.com/#/q/I274a476322b5ad7b9bdb5ceea0bfedf48cc09741">I274a4</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/584839874">b/584839874</a>
+      )
+    </li>
+  </ul>
+  <p><strong>Bug Fixes</strong></p>
+  <ul>
+    <li>
+      Fixed
+      <code translate="no" dir="ltr">@Relation</code>
+      queries dropping related rows when the key column uses
+      <code translate="no" dir="ltr">ColumnInfo.NOCASE</code>
+      collation and stored values differ in ASCII case. (
+      <a href="https://android-review.googlesource.com/#/q/Iaeaca40e20d03363b55466a39d7d6d3e858ba0ab">Iaeaca</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/326258556">b/326258556</a>
+      )
+    </li>
+    <li>
+      Fixed race conditions in multi-instance invalidation where writes occurring immediately after opening a database could fail to broadcast table invalidations to other instances. (
+      <a href="https://android-review.googlesource.com/#/q/I9626a3d67d9ea77b8b96f2f5aad1271b4982c713">I9626a</a>
+      )
+    </li>
+    <li>
+      Fixed a
+      <code translate="no" dir="ltr">ConcurrentModificationException</code>
+      on Kotlin/Native and Kotlin/Wasm when querying more than 999 parent rows with a non-collection
+      <code translate="no" dir="ltr">@Relation</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Iacee5c0cbc246398c6cb3982e542c02c336a4ed9">Iacee5</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/587465335">b/587465335</a>
+      )
+    </li>
+    <li>
+      Fixed an issue where cached prepared statements could be evicted and closed while still in use, such as in DAO queries with many
+      <code translate="no" dir="ltr">@Relation</code>
+      chunks. (
+      <a href="https://android-review.googlesource.com/#/q/Ie3c600e0d17ac63356728d35157b49ce845fe877">Ie3c60</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/590820329">b/590820329</a>
+      )
+    </li>
+    <li>
+      Auto-migrations that add an index to an existing table now create the index directly instead of recreating the table. (
+      <a href="https://android-review.googlesource.com/#/q/I7a8e9773f4ed0817e693629fff141455193f78fb">I7a8e9</a>
+      )
+    </li>
+    <li>
+      Optimized
+      <code translate="no" dir="ltr">@Upsert</code>
+      DAO functions on SQLite 3.24.0 and newer (such as Android API 30+ and
+      <code translate="no" dir="ltr">BundledSQLiteDriver</code>
+      ) to use native
+      <code translate="no" dir="ltr">INSERT ... ON CONFLICT</code>
+      statements instead of constraint-exception fallbacks (
+      <code translate="no" dir="ltr">ON CONFLICT DO UPDATE</code>
+      for non-returning functions and
+      <code translate="no" dir="ltr">ON CONFLICT DO NOTHING</code>
+      for row-ID-returning functions). On SQLite 3.24.0+,
+      <code translate="no" dir="ltr">@Upsert</code>
+      conflicts on secondary
+      <code translate="no" dir="ltr">UNIQUE</code>
+      indices with a new primary key now throw
+      <code translate="no" dir="ltr">SQLiteException</code>
+      instead of being ignored or returning
+      <code translate="no" dir="ltr">-1</code>
+      . (
+      <a href="https://android-review.googlesource.com/#/q/Ia8cd54acbfc8033d2b5be025ecd5e7b57b27870b">Ia8cd5</a>
+      ,
+      <a href="https://android-review.googlesource.com/#/q/I6f239ac69a393359493e1ae366bb797221c5b99a">I6f239</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/578438482">b/578438482</a>
+      )
+    </li>
+    <li>
+      Synchronized
+      <code translate="no" dir="ltr">AutoCloser</code>
+      idle-boundary transitions, auto-closing, and explicit closing to prevent race conditions during concurrent database access (
+      <a href="https://android-review.googlesource.com/q/I01c0f796272bfbcc71b61b6f16387262bd5ebf96">I01c0f</a>
+      ).
+    </li>
+    <li>
+      Updated Room3 SQLite dependencies to prebuilt 2.8.0-rc01 artifacts (
+      <a href="https://android-review.googlesource.com/q/I61f71152235a6b48d208c8f6f718574fbb3860fc">I61f71</a>
+      ).
+    </li>
+    <li>
+      Fixed an issue in
+      <code translate="no" dir="ltr">ConnectionPoolImpl</code>
+      where cached statements did not clear bindings before resetting, ensuring proper state management during connection release (
+      <a href="https://android-review.googlesource.com/q/Icfe9cc9179a8555179b04fbbd77f6277c73e932e">Icfe9</a>
+      ,
+      <a href="https://issuetracker.google.com/issues/553479937">b/553479937</a>
+      ).
+    </li>
+  </ul>
